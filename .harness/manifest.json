@@ -1,5 +1,5 @@
 {
-  "commit": "7d52bfa",
+  "commit": "2840892",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -68,6 +68,10 @@
     ".agents/skills/updater/SKILL.md": {
       "class": "owned",
       "sha256": "2e992323f82405bb1410a01956013f2e17aa832d519a94db21a8e8011a10f678"
+    },
+    ".agents/skills/user-docs/SKILL.md": {
+      "class": "owned",
+      "sha256": "e4b5763884cc5a20131c1bf433d58c598e0ad2bb686dc5b1310d93e5b2d842ac"
     },
     ".agents/skills/writing/SKILL.md": {
       "class": "owned",
@@ -247,7 +251,7 @@
     },
     ".gitignore": {
       "class": "lines",
-      "sha256": "1417608fac71e604dd584fd18b8747eb78cf8023bdfbda2f29c8125b331c4261"
+      "sha256": "dd15b80b8f21a395d5972eebc3116fc05a85b2d70d0379f345bb0d12f2e1af90"
     },
     "AGENTS.md": {
       "class": "block",
@@ -269,9 +273,13 @@
       "class": "owned",
       "sha256": "6d835c158719f99c53dc619db0fb04599248dff167aacbd485dcbc18ae0a647e"
     },
+    "bin/check-user-docs.php": {
+      "class": "owned",
+      "sha256": "1fee2c22c193dce1f1ca049bf35770a81c0953f778553967dba3bb835ebc4eff"
+    },
     "bin/harness": {
       "class": "owned",
-      "sha256": "a6439d7cddd1a0d5b4b4f85e4ebee40220aa24c73ba5673d294db5ef622fc9cd"
+      "sha256": "be4a2c6e80347693c3e712942586db015aba9ed330fa145c8d439c514d49cb4c"
     },
     "bin/install-wp-tests.sh": {
       "class": "owned",
@@ -280,6 +288,14 @@
     "composer.json": {
       "class": "merge",
       "sha256": "14adfa0a5277ee378cdc5b7dbe4f0aca8a125f23686d79e9e5070070879406e3"
+    },
+    "docs/user/images/.gitkeep": {
+      "class": "seed",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    "docs/user/index.md": {
+      "class": "seed",
+      "sha256": "826b4ba02dd3c94e9ff50ecc609c260f1d0a7384b2fee29b29d4f57e54c2f931"
     },
     "infection.json5": {
       "class": "owned",
