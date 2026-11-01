@@ -1,17 +1,49 @@
 # ZenPress — workflow
 
-The workflow is the harness's, and the block at the end of this file is its
-authoritative description. That block is generated, so it cannot drift from the
-tooling it describes.
+The commands, setup and gates for this project. `AGENTS.md` is the agent's
+delta; this file is the human reference and wins on a command.
 
-Everything that used to be written above it described a toolchain this project
-no longer has: **PHP-CS-Fixer**, **esbuild**, a private **ESLint** and
-**Prettier** config, a `local-wp-cli.sh` shim reaching into Local's `sites.json`,
-and a hand-written zip step. All of it was replaced by **WordPress Coding
-Standards**, **`@wordpress/scripts`** and **`wp dist-archive`**, and it was
-removed rather than updated because a stale instruction is worse than none.
+## Prerequisites
 
-For the commands themselves, run `bin/harness help`, or read `AGENTS.md`.
+DDEV. `bin/harness` resolves the backend, so `php`, `composer`, `node`, `npm`
+and `wp` are never called directly.
+
+## Setup once
+
+```bash
+composer install
+npm install
+bin/harness setup        # WordPress test library, where the project needs it
+git config core.hooksPath .githooks
+```
+
+## Commands
+
+| Command | When |
+|---|---|
+| `bin/harness doctor` | backend, tools, graft, manifest |
+| `bin/harness lint` | WPCS + PHPStan |
+| `bin/harness test` | unit suite |
+| `bin/harness integration` | real WordPress, where the project has a suite |
+| `bin/harness verify` | the pre-push gate |
+| `npm run lint` / `npm run lint:css` | JS / SCSS |
+| `npm run test:all` | end of a dev cycle |
+| `npm run build` | production assets |
+| `bin/harness pot` | i18n strings changed |
+| `bin/harness zip` | distributable archive |
+| `bin/harness package` | build + pot + zip |
+
+`bin/harness help` lists the rest. The generated block below is the harness's
+own description of its gates, and it wins where the two disagree.
+
+## Code layout
+
+`inc/core/` · `inc/classes/` · `inc/admin/` · `inc/settings/` · `inc/snippets/` ·
+`assets/src/` → `assets/build/` · `languages/`
+
+## License
+
+GPL-2.0-or-later. See `LICENSE`.
 
 <!-- harness:start -->
 ## Harness commands (0.1.0)

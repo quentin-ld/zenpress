@@ -376,6 +376,8 @@ assets/img/.DS_Store
 
 
 docs/*
+!docs/user/
+!docs/user/**
 .cursor/
 .agents/tasks/
 .agents/notes/
