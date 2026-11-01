@@ -1,5 +1,5 @@
 {
-  "commit": "56c8a69",
+  "commit": "7d52bfa",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -251,7 +251,7 @@
     },
     "AGENTS.md": {
       "class": "block",
-      "sha256": "3a70744876f66d5c4f741f3b48763ba1091d605e3a3049e67e5a8684ca354704"
+      "sha256": "7a8e3e0394e35ad87ca5c1ff7849b7867178309fa3f56e6c792a8c9ef20a0b29"
     },
     "LICENSE": {
       "class": "seed",
@@ -271,11 +271,11 @@
     },
     "bin/harness": {
       "class": "owned",
-      "sha256": "8aa8b3b17c6639c8b338881fa637cd12fcbd649937bcf76a7a671fa6769114c3"
+      "sha256": "a6439d7cddd1a0d5b4b4f85e4ebee40220aa24c73ba5673d294db5ef622fc9cd"
     },
     "bin/install-wp-tests.sh": {
       "class": "owned",
-      "sha256": "ebd9d383e4e15d4a06a3394b0422d2f9796b42d6e95e9a6d934a936883e41127"
+      "sha256": "ede596452d7a4cc9d8200b8ea2adeb195eca71f64649dee7c287fd0a0eda9c72"
     },
     "composer.json": {
       "class": "merge",
@@ -295,7 +295,7 @@
     },
     "workflow.md": {
       "class": "block",
-      "sha256": "2c4a67fa305672917c264bd8b8b6c3ac4ba39fb2c8f87df6b76646817b94bc20"
+      "sha256": "fcb1f68dda8173f65479be901c06fd3521a1a1caaad7c3c56fb0521d743b0f7c"
     }
   },
   "harness_version": "0.1.0",
