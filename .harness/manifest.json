@@ -1,5 +1,5 @@
 {
-  "commit": "e733a05",
+  "commit": "c753928",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -263,7 +263,7 @@
     },
     "README.md": {
       "class": "block",
-      "sha256": "6af4f91de8404a2eedcbc30852e2b89551f9f142ba24ee46e6cea5687bc27b1d"
+      "sha256": "03f97f7379310f0d5879fabadf530d00f49c7192ce6bd912a9226ed2a00143d0"
     },
     "bin/check-prose-drift.php": {
       "class": "owned",

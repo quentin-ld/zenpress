@@ -22,7 +22,7 @@ where the decisions live, each one explained, nothing buried behind a preset.
 ### Requirements
 
 <!-- harness:compat:start -->
-- WordPress **6.0+** (tested up to **7.2**)
+- WordPress **6.0+**
 - PHP **8.1+**
 - Version **2.3.1**
 <!-- harness:compat:end -->
