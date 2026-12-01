@@ -24,6 +24,7 @@ final class SnippetMetadataTest extends WP_UnitTestCase {
 		'subcategory',
 		'weight',
 		'preset',
+		'enable_all',
 	);
 
 	/**
@@ -44,6 +45,7 @@ final class SnippetMetadataTest extends WP_UnitTestCase {
 		self::assertSame( '', $result['subcategory'] );
 		self::assertSame( 0, $result['weight'] );
 		self::assertSame( array(), $result['preset'] );
+		self::assertTrue( $result['enable_all'] );
 	}
 
 	/**
@@ -71,6 +73,7 @@ final class SnippetMetadataTest extends WP_UnitTestCase {
 			array( 'corporate-website', 'blog', 'ecommerce' ),
 			$result['preset']
 		);
+		self::assertTrue( $result['enable_all'] );
 		self::assertStringContainsString( 'brute-force', $result['description'] );
 	}
 
@@ -131,6 +134,7 @@ final class SnippetMetadataTest extends WP_UnitTestCase {
 			self::assertNotSame( '', $result['category'], "{$name} declares no category" );
 			self::assertIsInt( $result['weight'], "{$name} weight is not an int" );
 			self::assertIsArray( $result['preset'], "{$name} preset is not an array" );
+			self::assertIsBool( $result['enable_all'], "{$name} enable_all is not a bool" );
 
 			++$checked;
 		}

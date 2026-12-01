@@ -182,7 +182,8 @@ _reenter_in_container() {
 	# The inner runtime must resolve to `host`, so `HARNESS_BACKEND` is
 	# deliberately *not* forwarded — `IS_DDEV_PROJECT` is the signal that it is
 	# already inside. It goes first so the array is never empty.
-	local -a forward=(IS_DDEV_PROJECT=1)
+	# `true`, not `1`: DDEV's wp-config.php checks the exact string.
+	local -a forward=(IS_DDEV_PROJECT=true)
 	local knob
 	for knob in HARNESS_MUTATION_BASE HARNESS_COVERAGE_TIMEOUT \
 		HARNESS_COUNTERFACTUAL_MAX HARNESS_COUNTERFACTUAL_LOCK_WAIT \
@@ -4497,6 +4498,9 @@ _readme_check() {
 	version="$(_readme_header 'Version')"
 	requires="$(_readme_header 'Requires at least')"
 	tested="$(_readme_header 'Tested up to')"
+	# Plugin Check forbids `Tested up to` in the plugin header; readme.txt is
+	# the source of truth when the header omits it.
+	[[ -n "$tested" ]] || tested="$(_readme_txt 'Tested up to')"
 	php="$(_readme_header 'Requires PHP')"
 
 	if grep -q '<!-- harness:compat:start -->' "$readme"; then

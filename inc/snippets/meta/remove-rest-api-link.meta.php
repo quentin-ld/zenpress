@@ -17,5 +17,6 @@ return array(
 	'category'    => __( 'core', 'zenpress' ),
 	'subcategory' => __( 'performance', 'zenpress' ),
 	'weight'      => 0,
-	'preset'      => array( 'corporate-website', 'blog', 'ecommerce' ),
+	'preset'      => array(),
+	'enable_all'  => false,
 );

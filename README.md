@@ -2,10 +2,10 @@
 
 <img src=".wordpress-org/banner-1544x500.png" alt="ZenPress banner" width="100%" />
 
-[![WordPress tested](https://img.shields.io/badge/WordPress%20tested-7.1-21759b)](https://wordpress.org/plugins/zenpress/)
+[![WordPress tested](https://img.shields.io/badge/WordPress%20tested-7.2-21759b)](https://wordpress.org/plugins/zenpress/)
 [![WordPress requires](https://img.shields.io/badge/WordPress%20requires-6.0%2B-21759b)](https://wordpress.org/plugins/zenpress/)
 [![PHP](https://img.shields.io/badge/PHP-8.1%2B-8892BF)](https://www.php.net/)
-[![Version](https://img.shields.io/badge/version-2.3.0-2E77BC)](https://wordpress.org/plugins/zenpress/)
+[![Version](https://img.shields.io/badge/version-2.3.1-2E77BC)](https://wordpress.org/plugins/zenpress/)
 [![License](https://img.shields.io/badge/license-GPL--2.0--or--later-brightgreen)](https://www.gnu.org/licenses/gpl-2.0.html)
 [![WordPress downloads](https://img.shields.io/wordpress/plugin/dt/zenpress)](https://wordpress.org/plugins/zenpress/)
 
@@ -22,9 +22,9 @@ where the decisions live, each one explained, nothing buried behind a preset.
 ### Requirements
 
 <!-- harness:compat:start -->
-- WordPress **6.0+** (tested up to **7.1**)
+- WordPress **6.0+** (tested up to **7.2**)
 - PHP **8.1+**
-- Version **2.3.0**
+- Version **2.3.1**
 <!-- harness:compat:end -->
 
 ## Installation

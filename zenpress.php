@@ -10,14 +10,13 @@
  *
  * Plugin Name: ZenPress
  * Description: Clean up unused WordPress features, close security gaps, and configure cache integrations from a single settings page.
- * Version: 2.3.0
+ * Version: 2.3.1
  * Plugin URI: https://wordpress.org/plugins/zenpress/
  * Author: Quentin Le Duff (--Q--)
  * Author URI: https://profiles.wordpress.org/quentinldd/
  * Text Domain: zenpress
  * Domain Path: /languages/
  * Requires at least: 6.0
- * Tested up to: 7.1
  * Requires PHP: 8.1
  * License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  * License: GPL v2 or later

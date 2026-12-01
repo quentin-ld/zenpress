@@ -3,8 +3,8 @@ Contributors: quentinldd
 Donate link: https://github.com/sponsors/quentin-ld/
 Tags: optimization, performance, security, woocommerce
 Requires at least: 6.0
-Tested up to: 7.1
-Stable tag: 2.3.0
+Tested up to: 7.2
+Stable tag: 2.3.1
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -164,6 +164,10 @@ ZenPress is compatible with multisite networks. You can activate it across the e
 Visit the official support forum to share ideas. Developers can contribute directly on GitHub.
 
 == Changelog ==
+
+= 2.3.1 =
+- Compatibility: Tested up to WordPress 7.2.
+- Presets: "Remove REST API links from page source" is no longer enabled by a preset. Enable it manually if needed.
 
 = 2.3.0 =
 - Security : Harden security.
@@ -332,6 +336,9 @@ Visit the official support forum to share ideas. Developers can contribute direc
 - First release of ZenPress, yaaaaayyy!
 
 == Upgrade Notice ==
+
+= 2.3.1 =
+- Presets no longer enable the REST API link removal. Enable that setting manually if you rely on it.
 
 = 2.2.6 =
 - Ready for translations.

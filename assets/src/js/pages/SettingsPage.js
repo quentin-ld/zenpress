@@ -45,7 +45,14 @@ export const SettingsPage = () => {
 		setSnippets( ( prev ) => {
 			const updated = {};
 			Object.keys( prev ).forEach( ( name ) => {
-				updated[ name ] = { ...prev[ name ], 'enable-snippet': true };
+				const data = prev[ name ];
+				updated[ name ] = {
+					...data,
+					'enable-snippet':
+						data?.enable_all === false
+							? ( data?.[ 'enable-snippet' ] ?? false )
+							: true,
+				};
 			} );
 			return updated;
 		} );

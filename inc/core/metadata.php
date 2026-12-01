@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Loads and sanitizes snippet metadata from inc/snippets/meta/{$snippet_name}.meta.php.
  *
  * @param string $snippet_name Snippet base name (no extension).
- * @return array<string, mixed> title, description, category, subcategory, weight, preset.
+ * @return array<string, mixed> title, description, category, subcategory, weight, preset, enable_all.
  */
 function zenpress_extract_snippet_metadata( string $snippet_name ): array {
 	$defaults = array(
@@ -23,6 +23,7 @@ function zenpress_extract_snippet_metadata( string $snippet_name ): array {
 		'subcategory' => '',
 		'weight'      => 0,
 		'preset'      => array(),
+		'enable_all'  => true,
 	);
 
 	$file = ZENPRESS_PLUGIN_DIR . 'inc/snippets/meta/' . sanitize_file_name( $snippet_name ) . '.meta.php';
@@ -43,5 +44,6 @@ function zenpress_extract_snippet_metadata( string $snippet_name ): array {
 		'subcategory' => sanitize_text_field( $metadata['subcategory'] ),
 		'weight'      => (int) $metadata['weight'],
 		'preset'      => array_map( 'sanitize_text_field', (array) $metadata['preset'] ),
+		'enable_all'  => (bool) $metadata['enable_all'],
 	);
 }
