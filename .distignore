@@ -59,8 +59,6 @@ FEATURE_REQUEST.md
 .githooks/
 .harness
 .harness/
-.reasonix
-.reasonix/
 infection.json5
 .claude/
 .claude
@@ -85,7 +83,6 @@ tests/
 vendor/
 .ignore
 .mcp.json
-reasonix.toml
 .gitmodules
 .phpunit.result.cache
 phpcs.xml

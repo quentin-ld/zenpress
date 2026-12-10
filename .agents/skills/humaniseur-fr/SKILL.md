@@ -388,7 +388,7 @@ The skill was followed correctly when:
   fleet writes documents, translations and replies, not French fiction.
 - **`allowed-tools`, `license`, `compatibility`, `metadata`, the OpenClaw block
   and the freshness warning.** Upstream's harness fields, meaningless to
-  Reasonix; the freshness point survives in the weakened-tell notes.
+  the orchestrator; the freshness point survives in the weakened-tell notes.
 - **The six measured percentages for `devoir` / `continuer` / `tenir` /
   `ensemble`.** Six figures for one tendency, kept as the tendency.
 

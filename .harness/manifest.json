@@ -1,5 +1,5 @@
 {
-  "commit": "c753928",
+  "commit": "15b2fd3",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -27,7 +27,7 @@
     },
     ".agents/skills/humaniseur-fr/SKILL.md": {
       "class": "owned",
-      "sha256": "5a8325eef844dc789da5403b092db32ee9229a78e67e06b368a333187bd7c905"
+      "sha256": "73635edc1fce3fdaddcc3b2fcf7f441cb37315a7bedec03387f9f480828705a4"
     },
     ".agents/skills/humanizer/SKILL.md": {
       "class": "owned",
@@ -235,7 +235,7 @@
     },
     ".distignore": {
       "class": "lines",
-      "sha256": "d431c95541f659f6256968c22c36a054ce91825e9226fae08b14f7c0c95c8a2b"
+      "sha256": "61c0fd3954169819f6dac3d09c17bfd5f6c381d8c705ae481e61dbf7280c18c1"
     },
     ".githooks/pre-commit": {
       "class": "owned",
@@ -251,7 +251,7 @@
     },
     ".gitignore": {
       "class": "lines",
-      "sha256": "dd15b80b8f21a395d5972eebc3116fc05a85b2d70d0379f345bb0d12f2e1af90"
+      "sha256": "8a2b72416b042e1210007dff8fbecd00467846b89234724c7e1e7a014ac01045"
     },
     "AGENTS.md": {
       "class": "block",
@@ -279,7 +279,7 @@
     },
     "bin/harness": {
       "class": "owned",
-      "sha256": "876151f5b201e786860fe41cebf463b9a7bce27e0eef5a5bda76726ccfd109d7"
+      "sha256": "8e8244aee222d8eb7b5501055f5d63679640e67899b8df13813137483d4211d1"
     },
     "bin/install-wp-tests.sh": {
       "class": "owned",
