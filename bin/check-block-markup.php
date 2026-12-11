@@ -326,7 +326,13 @@ function block_markup_scan_structure( string $path, string $text, array &$errors
 				}
 				$delimiter = block_markup_delimiter( (string) $token['raw'] );
 				if ( null === $delimiter ) {
-					$add( 'bare-comment', (int) $token['offset'], '', false );
+					// Two core blocks save a comment that is not a delimiter:
+					// `wp:more` writes `<!--more-->` (or `<!--more text-->`)
+					// and `wp:nextpage` writes `<!--nextpage-->`, inside
+					// themselves. Every other comment is a finding.
+					if ( ! preg_match( '/^<!--\s*(?:more\b|nextpage\s*-->)/', (string) $token['raw'] ) ) {
+						$add( 'bare-comment', (int) $token['offset'], '', false );
+					}
 					break;
 				}
 				if ( 'close' === $delimiter['kind'] ) {
@@ -341,8 +347,12 @@ function block_markup_scan_structure( string $path, string $text, array &$errors
 					// The block's own HTML: between the opener and this closer.
 					$inner = substr( $text, (int) $open['content_start'], (int) $token['offset'] - (int) $open['content_start'] );
 					$own   = block_markup_own_html( $inner );
+					// A block whose markup is empty is a dynamic block: its
+					// save() is null, the class lives in the attributes alone,
+					// and the editor does not call it invalid. Nothing to
+					// reflect into, so nothing to report.
 					$class = block_markup_first_tag_classes( $own );
-					if ( isset( $open['attrs']['className'] ) && is_string( $open['attrs']['className'] ) ) {
+					if ( null !== $class && isset( $open['attrs']['className'] ) && is_string( $open['attrs']['className'] ) ) {
 						$wanted = preg_split( '/\s+/', trim( $open['attrs']['className'] ) );
 						$have   = null === $class ? array() : preg_split( '/\s+/', trim( $class ) );
 						foreach ( (array) $wanted as $cls ) {

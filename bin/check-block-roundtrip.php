@@ -84,6 +84,7 @@ foreach ( $harness_posts as $harness_id ) {
 
 $harness_drift   = 0;
 $harness_checked = 0;
+$harness_missing = 0;
 $harness_notes   = array();
 
 // A CLI report, not a page: WordPress's escaping layer does not exist here and
@@ -120,6 +121,9 @@ function block_roundtrip_first_difference( string $before, string $after ): arra
 foreach ( $harness_subjects as $harness_subject ) {
 	list( $harness_label, $harness_content, $harness_problem ) = $harness_subject;
 	if ( null === $harness_content ) {
+		// A path or an ID that resolves to nothing is a mistake, not a clean
+		// result: exiting 0 on it would let a typo read as a passing gate.
+		++$harness_missing;
 		$harness_notes[] = $harness_label . ': ' . $harness_problem;
 		continue;
 	}
@@ -183,4 +187,4 @@ printf(
 	$harness_drift
 );
 // phpcs:enable WordPress.Security.EscapeOutput, WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
-exit( $harness_drift > 0 ? 1 : 0 );
+exit( $harness_drift > 0 || $harness_missing > 0 ? 1 : 0 );

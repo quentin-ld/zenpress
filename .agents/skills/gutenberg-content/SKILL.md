@@ -49,7 +49,7 @@ unexpected or invalid content". The grammar below is the whole defence.
 
 | block | trap |
 |---|---|
-| `wp:paragraph` | its `<p>` never gets a `wp-block-paragraph` class |
+| `wp:paragraph` | its saved `<p>` carries no `wp-block-paragraph` class (the render adds one; the file must not) |
 | `wp:heading` | `level` 2 is the default and must not be serialized; `<h2>` needs `class="wp-block-heading"` |
 | `wp:image` | no `width`/`height` attributes on the `<img>` — dimensions come from the attachment id |
 | `wp:button` | the `<a>` carries `wp-block-button__link wp-element-button`, and the conditional classes (`has-custom-font-size`, `has-border-color`) when those attributes are set |

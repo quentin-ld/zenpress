@@ -57,14 +57,25 @@ bin/harness markup patterns/<name>.php     # structural rules, named findings
 bin/harness roundtrip patterns/<name>.php  # parse -> re-serialize: any drift?
 ```
 
-For **content**, convert instead of writing:
+For **content**, the conversion is a function, and WordPress core has none:
+there is no server-side Markdown to blocks API, `parse_blocks()` only tokenizes,
+and re-serializing a string proves nothing about markup a model invented.
 
 ```bash
-# Markdown or HTML from the model goes through a converter, never into post_content
-bin/harness exec wp eval 'echo serialize_blocks( parse_blocks( "<converted>" ) );'
+# 1. the model writes Markdown or HTML into a scratch file
+# 2. the project's own converter, or the MCP server's block tool, turns it into
+#    blocks -- a small PHP function that maps headings, paragraphs, lists,
+#    quotes and images to block specs, then renders each spec
+# 3. read the result back before it is stored
+bin/harness roundtrip <post-id>
 ```
 
-If the project runs an MCP server, call its conversion or block-writing tool —
+If the project has no converter, writing one is the task — not pasting markup.
+`gutenberg-content` has the grammar it must emit, and the editor-side path
+(`wp.blocks.rawHandler` then `insertBlocks`) is the same conversion where a
+browser is available.
+
+If the project runs an MCP server, call its conversion or block-editing tool —
 `wp_alter_post`, `wp_edit_blocks`, or an equivalent — not its raw-content tool.
 
 ### 3. Write with a revertible path

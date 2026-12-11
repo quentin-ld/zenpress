@@ -1,5 +1,5 @@
 {
-  "commit": "fddf5ee",
+  "commit": "cb3ea0c",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -11,7 +11,7 @@
     },
     ".agents/skills/ai-block-integration/SKILL.md": {
       "class": "owned",
-      "sha256": "cbea01e6243f9d93186c9944386adbf7349b0a1b717821d3c428970680593d86"
+      "sha256": "f475f46bb3893ce3da9c0fa5480558dc9a248e9b852919d4e0f6a5b604dd82fa"
     },
     ".agents/skills/architect/SKILL.md": {
       "class": "owned",
@@ -31,7 +31,7 @@
     },
     ".agents/skills/gutenberg-content/SKILL.md": {
       "class": "owned",
-      "sha256": "7190cf1b492d98f40645503d2b6829a0eb6eb3d1602bf35582cc990dcad0da83"
+      "sha256": "61ec646c6b59a6034dbe21022f1202d5b44af75d674e427ca19ef6dc30aa733b"
     },
     ".agents/skills/humaniseur-fr/SKILL.md": {
       "class": "owned",
@@ -287,11 +287,11 @@
     },
     "bin/check-block-markup.php": {
       "class": "owned",
-      "sha256": "2d42d7372323a60f6dc98178f0bc8782e8a2459aa36320a290801dfe387656b6"
+      "sha256": "e96de636e036b1f052a72b8e86c1444bed7a894fc0f7c6b01130240f9e0742c8"
     },
     "bin/check-block-roundtrip.php": {
       "class": "owned",
-      "sha256": "be36af144627d5e57e67f0c136d14f9f7683c48f0f9b1879ef800f5374ee9d0e"
+      "sha256": "c36d6211f571865f05bb4e0eebba502cc265e31cc38ad07614a2471795eb7357"
     },
     "bin/check-prose-drift.php": {
       "class": "owned",
@@ -307,7 +307,7 @@
     },
     "bin/harness": {
       "class": "owned",
-      "sha256": "64b48e951b5838a2d0b6ccd859666c29b15fd6deb7f75eaf61576b309313f381"
+      "sha256": "d5d2bee811c01dbcaaee3fff66fb72dc51caadb923c4503906a582fbb5169c4d"
     },
     "bin/install-wp-tests.sh": {
       "class": "owned",

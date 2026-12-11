@@ -4735,9 +4735,10 @@ ${PROJECT_SLUG} harness ${HARNESS_VERSION} — backend: ${BACKEND:-unresolved}
                                tests that cannot fail -- literal assertions,
                                skipped without a reason, mocks asserted on
   bin/harness markup [<files…>]
-                               canonical block markup, block themes only --
-                               blank-line runs, unglued parent HTML, layout
-                               classes in saved markup, raw design values
+                               canonical and structural block markup, wherever
+                               the project carries it -- invalid attribute JSON,
+                               unbalanced delimiters, a className missing from
+                               the markup, freeform HTML, raw design values
   bin/harness roundtrip [<files…>|<post-id>…]
                                parse_blocks() -> serialize_blocks() on demand:
                                drift means the next save stores something else.
