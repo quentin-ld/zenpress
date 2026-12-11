@@ -21,6 +21,11 @@ PROJECT_MAIN_FILE="zenpress.php"
 PROJECT_PHP_MIN="8.1"
 PROJECT_SOURCE_DIRS="inc"
 PROJECT_ASSET_DIRS="assets/src"
+# The stylesheet roots, beside the JavaScript ones above: a zero-JS block theme
+# keeps its CSS in `assets/css` and `assets/blocks` while `PROJECT_ASSET_DIRS`
+# stays deliberately empty, and the build (postcss) and the style lint are that
+# project's front-end gates.
+PROJECT_STYLE_DIRS="assets/src"
 # "1" when `composer.json` requires a package rather than only the platform, so
 # this project's release archive has to carry `vendor/`. See `_prune_before_packaging`
 # and `_verify_archive`: every one of the four behaviours it changes is a place
@@ -742,7 +747,11 @@ cmd_docs_check() {
 # `--max-warnings=0` is in the scripts, so a warning is a failure rather than a
 # line of output nobody reads.
 _require_frontend() {
-	if [[ -z "$PROJECT_ASSET_DIRS" ]]; then
+	# Either root set carries the front end: the JavaScript roots, the
+	# stylesheet roots, or both. A theme with stylesheets and no scripts has
+	# `PROJECT_ASSET_DIRS` empty by design, and gating on it alone skipped the
+	# build and the style lint for exactly the project they exist for.
+	if [[ -z "$PROJECT_ASSET_DIRS" && -z "$PROJECT_STYLE_DIRS" ]]; then
 		info "${PROJECT_SLUG} has no front-end sources; skipping."
 		return 1
 	fi
