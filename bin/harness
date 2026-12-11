@@ -698,6 +698,44 @@ cmd_contrast() {
 # is gone), so what installs on demand is the plugin.
 THEME_CHECK_PLUGIN="${HARNESS_THEME_CHECK:-theme-check}"
 
+# Theme Check judges the directory it is given, and the gate's question is
+# about what SHIPS: `.distignore` is the project's own declaration of that,
+# and the archive's never-ship lists are its rendering in this file. The
+# development tree that never enters the archive -- the toolchain, the
+# dependency directories, the release zip the packaging step built moments
+# earlier -- would otherwise be the loudest part of the report: the gate's
+# first real run spent its REQUIRED findings on `exec` and `fwrite` inside
+# the toolchain's own `bin/` and on the zip the hook itself had just built,
+# and the real findings drowned. Everything moved aside comes back through
+# the same trap the archive walk installs. `.git` is the one entry left in
+# place: nothing inside it is a theme file, and a gate that moves a
+# repository's own directory is a gate one failed restore turns into a
+# disaster.
+_prune_before_themecheck() {
+	local name entry
+	local -a candidates=()
+	for entry in "${_ARCHIVE_NEVER_AT_ROOT[@]}"; do
+		candidates+=("${entry%/}")
+	done
+	for entry in "${_ARCHIVE_NEVER_ANYWHERE[@]}"; do
+		candidates+=("$entry")
+	done
+	for name in "$PROJECT_ROOT"/*.zip; do
+		[[ -e "$name" ]] && candidates+=("${name##*/}")
+	done
+	trap '_restore_after_packaging' EXIT INT TERM
+	for name in "${candidates[@]}"; do
+		[[ "$name" == ".git" ]] && continue
+		[[ -e "$PROJECT_ROOT/$name" ]] || continue
+		_zp_stash
+		mv "$PROJECT_ROOT/$name" "$_ZIP_STASH/$name"
+		_ZIP_PRUNED+=("$name")
+	done
+	if [[ ${#_ZIP_PRUNED[@]} -gt 0 ]]; then
+		info "moved ${_ZIP_PRUNED[*]} aside for the Theme Check walk; restored afterwards."
+	fi
+}
+
 _ensure_theme_check() {
 	if run_sh 'wp help theme-check' >/dev/null 2>&1; then
 		return 0
@@ -717,6 +755,7 @@ cmd_themecheck() {
 		info "wp theme check could not be installed; the soft gate reports nothing."
 		return 0
 	fi
+	_prune_before_themecheck
 	if run wp theme-check run "$PROJECT_SLUG"; then
 		return 0
 	fi
