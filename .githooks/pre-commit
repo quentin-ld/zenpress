@@ -86,15 +86,16 @@ done
 status=0
 
 # The canonical-markup scan (block themes only): WordPress serializes block
-# markup one exact way, and the scan reads staged templates, parts and
-# patterns for the rules a production defect wrote down. `plugin`
-# is rendered in, the same way `plugin` is, so the hook never asks
-# the runtime at run time.
+# markup one exact way, and the scan reads staged templates, parts, patterns
+# and style variations for the rules a production defect wrote down -- plus
+# the structural rules parse_blocks() cannot report, because it is a
+# tokenizer that never fails. `plugin` is rendered in, the same
+# way `plugin` is, so the hook never asks the runtime at run time.
 MARKUP_FILES=()
 if [[ "plugin" == "theme-block" ]]; then
 	for file in "${STAGED[@]}"; do
 		case "$file" in
-		templates/* | parts/* | patterns/*)
+		templates/* | parts/* | patterns/* | styles/*.json)
 			[[ -f "$file" ]] && MARKUP_FILES+=("$file")
 			;;
 		esac

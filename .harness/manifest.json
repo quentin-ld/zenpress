@@ -1,5 +1,5 @@
 {
-  "commit": "7195914",
+  "commit": "243d205",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -239,7 +239,7 @@
     },
     ".githooks/pre-commit": {
       "class": "owned",
-      "sha256": "54e7b5d4293f358c30bdfccb05ce50bf62c339af43ad1c1348c42eb6f9627588"
+      "sha256": "ee9032fcc8b4617e7157cc3f1c53d2c7920efe758cca7f1b61c647472fffd9d2"
     },
     ".githooks/pre-push": {
       "class": "owned",
@@ -265,6 +265,10 @@
       "class": "block",
       "sha256": "03f97f7379310f0d5879fabadf530d00f49c7192ce6bd912a9226ed2a00143d0"
     },
+    "bin/check-block-roundtrip.php": {
+      "class": "owned",
+      "sha256": "be36af144627d5e57e67f0c136d14f9f7683c48f0f9b1879ef800f5374ee9d0e"
+    },
     "bin/check-prose-drift.php": {
       "class": "owned",
       "sha256": "833efe6e0287b587223170ea63ab9bef2ef7662022f3b9d0bf7c8070d99729d5"
@@ -279,7 +283,7 @@
     },
     "bin/harness": {
       "class": "owned",
-      "sha256": "e796977578c1b9c1c63be50188acc38e883554939d2a70e56efa44e65619c5fb"
+      "sha256": "1345c97b301f6d8d8b5f4757aba4c09a48585cae0fe1d436faad93579cffa308"
     },
     "bin/install-wp-tests.sh": {
       "class": "owned",

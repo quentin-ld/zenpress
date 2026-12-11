@@ -680,6 +680,18 @@ cmd_markup() {
 	run php bin/check-block-markup.php "$@"
 }
 
+# parse_blocks() -> serialize_blocks(), on demand. Drift means the parser saw
+# something the serializer writes differently -- an attribute it could not
+# decode, a delimiter it auto-closed, an escape it re-encoded -- and the next
+# save through the editor stores the second version. It needs WordPress and a
+# database, so it never enters a hook: the pre-commit budget is 10 s and nine
+# of its findings would be a report rather than a failure.
+cmd_roundtrip() {
+	step "Round-trip (parse_blocks to serialize_blocks)"
+	require_tool wp
+	run wp eval-file bin/check-block-roundtrip.php "$@"
+}
+
 # WCAG AA contrast per style variation. A report, never a failure: an advisory
 # budget that blocks is a lint gate wearing a budget's name.
 cmd_contrast() {
@@ -4715,6 +4727,10 @@ ${PROJECT_SLUG} harness ${HARNESS_VERSION} — backend: ${BACKEND:-unresolved}
                                canonical block markup, block themes only --
                                blank-line runs, unglued parent HTML, layout
                                classes in saved markup, raw design values
+  bin/harness roundtrip [<files…>|<post-id>…]
+                               parse_blocks() -> serialize_blocks() on demand:
+                               drift means the next save stores something else.
+                               Never a hook -- it needs WordPress
   bin/harness contrast          WCAG AA contrast per style variation; a report
   bin/harness themecheck        Theme Check, soft -- findings print, never blocks
   bin/harness prose [--base=<ref>]
@@ -4774,6 +4790,7 @@ main() {
 	lint:files) cmd_lint_files "$@" ;;
 	antipatterns) cmd_antipatterns "$@" ;;
 	markup) cmd_markup "$@" ;;
+	roundtrip) cmd_roundtrip "$@" ;;
 	contrast) cmd_contrast ;;
 	themecheck) cmd_themecheck ;;
 	test:js) cmd_test_js ;;
