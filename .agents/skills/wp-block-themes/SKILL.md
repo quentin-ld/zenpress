@@ -6,6 +6,7 @@ description: >-
   the subject, not a plugin's block code.
 source: >-
   distilled from WordPress/agent-skills/wp-block-themes
+  upstream license: GPL-2.0-or-later (see the LICENSE file in the source repository)
   (https://raw.githubusercontent.com/WordPress/agent-skills/trunk/skills/wp-block-themes/SKILL.md)
   sha256 ae92ea0d67010c0e68a798dfd9ca8d196e66fa9602414bfa7fcca00dc1a95fa5
   fetched 2026-12-11, no scan findings.

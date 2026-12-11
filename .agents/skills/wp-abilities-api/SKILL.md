@@ -6,6 +6,7 @@ description: >-
   instead of hard-coding it into a chat UI or an MCP server.
 source: >-
   distilled from WordPress/agent-skills/wp-abilities-api
+  upstream license: GPL-2.0-or-later (see the LICENSE file in the source repository)
   (https://raw.githubusercontent.com/WordPress/agent-skills/trunk/skills/wp-abilities-api/SKILL.md)
   sha256 68152b5acc1b36b7d7aadd296363611db22bec1d23b556ec869744ef2bedfc5b
   fetched 2026-12-11, no scan findings.

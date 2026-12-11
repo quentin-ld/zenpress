@@ -1,5 +1,5 @@
 {
-  "commit": "cb3ea0c",
+  "commit": "a65a65f",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -31,7 +31,7 @@
     },
     ".agents/skills/gutenberg-content/SKILL.md": {
       "class": "owned",
-      "sha256": "61ec646c6b59a6034dbe21022f1202d5b44af75d674e427ca19ef6dc30aa733b"
+      "sha256": "7f19b244be435873b2044605afa743db3c8ad0ecbeab90248717111de563e75b"
     },
     ".agents/skills/humaniseur-fr/SKILL.md": {
       "class": "owned",
@@ -83,15 +83,15 @@
     },
     ".agents/skills/wp-abilities-api/SKILL.md": {
       "class": "owned",
-      "sha256": "8f01b02a9a505933c8751252094839ab3d93ba078307fca53e719b4230416495"
+      "sha256": "da54876b59e6172294453ad0a8f3df933f7c4cba2a8aa1e288c1b214e7f3232f"
     },
     ".agents/skills/wp-block-development/SKILL.md": {
       "class": "owned",
-      "sha256": "fa0a4ac157bbe14778c44296c2e0cebb3cea0628a5d7861b4e8c4c59759faf98"
+      "sha256": "914e3797c7b3cb44490851b5a41cdf498c6ed7d09948ff6cdcbce457a83ee528"
     },
     ".agents/skills/wp-block-themes/SKILL.md": {
       "class": "owned",
-      "sha256": "0b39e2ca02a8ee2d72652b9e28b0384c1562ec8dc75ecabdf99c7fe0a19351f6"
+      "sha256": "284c70cd5a4a9fe0b59c072cc140857b5a6346a3f846c6a9d7d66d26364afadf"
     },
     ".agents/skills/writing/SKILL.md": {
       "class": "owned",

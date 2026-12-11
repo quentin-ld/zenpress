@@ -6,6 +6,7 @@ description: >-
   exists and the change is to its code, not to a page that uses it.
 source: >-
   distilled from WordPress/agent-skills/wp-block-development
+  upstream license: GPL-2.0-or-later (see the LICENSE file in the source repository)
   (https://raw.githubusercontent.com/WordPress/agent-skills/trunk/skills/wp-block-development/SKILL.md)
   sha256 d0db3166a84e2efeaa56a697f2b9879be96893bb8dc24f45438f444503699b36
   fetched 2026-12-11, no scan findings.
