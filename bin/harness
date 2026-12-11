@@ -16,6 +16,10 @@ set -euo pipefail
 HARNESS_VERSION="0.1.0"
 PROJECT_SLUG="zenpress"
 PROJECT_KIND="plugin"
+# The shape inside the kind: the block-theme commands -- markup, contrast,
+# theme check -- carry their own scope, and the shape is rendered here the
+# same way the kind is rather than asked of the runtime at run time.
+PROJECT_SHAPE="plugin"
 PROJECT_TEXT_DOMAIN="zenpress"
 PROJECT_MAIN_FILE="zenpress.php"
 PROJECT_PHP_MIN="8.1"
