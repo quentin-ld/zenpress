@@ -673,9 +673,20 @@ cmd_antipatterns() {
 # `pre-push` wants; `pre-commit` hands it the staged subset.
 cmd_markup() {
 	step "Canonical block markup"
-	if [[ "$PROJECT_SHAPE" != "theme-block" ]]; then
-		info "${PROJECT_SLUG} is ${PROJECT_SHAPE}; block markup applies to block themes."
-		return 0
+	# The scan is about FILES, not about the shape that usually carries them: a
+	# plugin that registers patterns has markup to gate, and a theme with none
+	# has nothing to report. With no argument the scan reads every root below;
+	# `pre-commit` hands it the staged subset and never reaches this check.
+	if [[ $# -eq 0 ]]; then
+		local root
+		local found=0
+		for root in templates parts patterns styles; do
+			[[ -d "$root" ]] && found=1
+		done
+		if [[ $found -eq 0 ]]; then
+			info "${PROJECT_SLUG} carries no templates/, parts/, patterns/ or styles/; nothing to scan."
+			return 0
+		fi
 	fi
 	run php bin/check-block-markup.php "$@"
 }

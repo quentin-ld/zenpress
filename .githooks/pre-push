@@ -120,12 +120,12 @@ if [[ -z "${HARNESS_MUTATION_BASE:-}" ]] && git rev-parse --verify --quiet refs/
 		"$(git rev-parse --short refs/testbook/base)" >&2
 fi
 
-# The canonical-markup scan over the tree being pushed (block themes only):
-# a commit can stage a subset, a push sends the whole tree, and the scan over
-# no arguments reads every templates/, parts/ and patterns/ file.
-if [[ "plugin" == "theme-block" ]]; then
-	"$ROOT/bin/harness" markup || status=1
-fi
+# The canonical-markup scan over the tree being pushed: a commit can stage a
+# subset, a push sends the whole tree, and the scan over no arguments reads
+# every templates/, parts/, patterns/ and styles/ file the project has. The
+# command answers with a sentence when there is none, so this runs for every
+# shape rather than asking which one the project is.
+"$ROOT/bin/harness" markup || status=1
 
 # A plugin carries a test layer; a theme does not. A theme's pre-push
 # is the full lint and nothing more. The kind is baked into the hook rather than

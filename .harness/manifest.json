@@ -1,5 +1,5 @@
 {
-  "commit": "ee24ce3",
+  "commit": "fddf5ee",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -259,11 +259,11 @@
     },
     ".githooks/pre-commit": {
       "class": "owned",
-      "sha256": "ee9032fcc8b4617e7157cc3f1c53d2c7920efe758cca7f1b61c647472fffd9d2"
+      "sha256": "f51872e06521e96cde20e3606e8b79578d7e07ad5c09f1be49a77e111d81169d"
     },
     ".githooks/pre-push": {
       "class": "owned",
-      "sha256": "b6d9c2214dca77998e54fbb8023f1eb4350f021df5b0788984a5968ad33b15f6"
+      "sha256": "0e7841d9f019622e23dca3769e3329fc186542103f8f32e087b3790a23d18764"
     },
     ".githooks/pre-release": {
       "class": "owned",
@@ -285,6 +285,10 @@
       "class": "block",
       "sha256": "03f97f7379310f0d5879fabadf530d00f49c7192ce6bd912a9226ed2a00143d0"
     },
+    "bin/check-block-markup.php": {
+      "class": "owned",
+      "sha256": "2d42d7372323a60f6dc98178f0bc8782e8a2459aa36320a290801dfe387656b6"
+    },
     "bin/check-block-roundtrip.php": {
       "class": "owned",
       "sha256": "be36af144627d5e57e67f0c136d14f9f7683c48f0f9b1879ef800f5374ee9d0e"
@@ -303,7 +307,7 @@
     },
     "bin/harness": {
       "class": "owned",
-      "sha256": "1345c97b301f6d8d8b5f4757aba4c09a48585cae0fe1d436faad93579cffa308"
+      "sha256": "64b48e951b5838a2d0b6ccd859666c29b15fd6deb7f75eaf61576b309313f381"
     },
     "bin/install-wp-tests.sh": {
       "class": "owned",

@@ -85,24 +85,22 @@ done
 
 status=0
 
-# The canonical-markup scan (block themes only): WordPress serializes block
-# markup one exact way, and the scan reads staged templates, parts, patterns
-# and style variations for the rules a production defect wrote down -- plus
-# the structural rules parse_blocks() cannot report, because it is a
-# tokenizer that never fails. `plugin` is rendered in, the same
-# way `plugin` is, so the hook never asks the runtime at run time.
+# The canonical-markup scan: WordPress serializes block markup one exact way,
+# and the scan reads staged templates, parts, patterns and style variations for
+# the rules a production defect wrote down -- plus the structural rules
+# parse_blocks() cannot report, because it is a tokenizer that never fails.
+# The files decide, not the project's shape: a plugin that registers patterns
+# has markup to gate, and a project with none has nothing to stage here.
 MARKUP_FILES=()
-if [[ "plugin" == "theme-block" ]]; then
-	for file in "${STAGED[@]}"; do
-		case "$file" in
-		templates/* | parts/* | patterns/* | styles/*.json)
-			[[ -f "$file" ]] && MARKUP_FILES+=("$file")
-			;;
-		esac
-	done
-	if [[ ${#MARKUP_FILES[@]} -gt 0 ]]; then
-		"$ROOT/bin/harness" markup "${MARKUP_FILES[@]}" || status=1
-	fi
+for file in "${STAGED[@]}"; do
+	case "$file" in
+	templates/* | parts/* | patterns/* | styles/*.json)
+		[[ -f "$file" ]] && MARKUP_FILES+=("$file")
+		;;
+	esac
+done
+if [[ ${#MARKUP_FILES[@]} -gt 0 ]]; then
+	"$ROOT/bin/harness" markup "${MARKUP_FILES[@]}" || status=1
 fi
 
 # A plugin carries a test layer; a theme does not. The anti-pattern
