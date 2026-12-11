@@ -1,5 +1,5 @@
 {
-  "commit": "243d205",
+  "commit": "ee24ce3",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -8,6 +8,10 @@
     ".agents/docs/audit-checklists.md": {
       "class": "owned",
       "sha256": "5a84ec1a9d367ede67c3ce20e172ca6bf794da71dac055a98f1568eef73bde00"
+    },
+    ".agents/skills/ai-block-integration/SKILL.md": {
+      "class": "owned",
+      "sha256": "cbea01e6243f9d93186c9944386adbf7349b0a1b717821d3c428970680593d86"
     },
     ".agents/skills/architect/SKILL.md": {
       "class": "owned",
@@ -24,6 +28,10 @@
     ".agents/skills/grilling/SKILL.md": {
       "class": "owned",
       "sha256": "6c7c9ac6b5db5f17712894d3f8b078ca5b2e2301a69176ad322ae0d527445a4a"
+    },
+    ".agents/skills/gutenberg-content/SKILL.md": {
+      "class": "owned",
+      "sha256": "7190cf1b492d98f40645503d2b6829a0eb6eb3d1602bf35582cc990dcad0da83"
     },
     ".agents/skills/humaniseur-fr/SKILL.md": {
       "class": "owned",
@@ -72,6 +80,18 @@
     ".agents/skills/user-docs/SKILL.md": {
       "class": "owned",
       "sha256": "e4b5763884cc5a20131c1bf433d58c598e0ad2bb686dc5b1310d93e5b2d842ac"
+    },
+    ".agents/skills/wp-abilities-api/SKILL.md": {
+      "class": "owned",
+      "sha256": "8f01b02a9a505933c8751252094839ab3d93ba078307fca53e719b4230416495"
+    },
+    ".agents/skills/wp-block-development/SKILL.md": {
+      "class": "owned",
+      "sha256": "fa0a4ac157bbe14778c44296c2e0cebb3cea0628a5d7861b4e8c4c59759faf98"
+    },
+    ".agents/skills/wp-block-themes/SKILL.md": {
+      "class": "owned",
+      "sha256": "0b39e2ca02a8ee2d72652b9e28b0384c1562ec8dc75ecabdf99c7fe0a19351f6"
     },
     ".agents/skills/writing/SKILL.md": {
       "class": "owned",
