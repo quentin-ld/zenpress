@@ -45,7 +45,11 @@ _in_front_end_scope() {
 	case "$file" in
 	tests/*) return 0 ;;
 	esac
-	for dir in assets/src assets/src; do
+	# `PROJECT_STYLE_DIRS` is the JavaScript roots plus the stylesheet roots,
+	# so the one fact covers both front-end types. Naming the two placeholders
+	# side by side rendered `assets/src assets/src` here: a fact declared
+	# twice, in a `case` that then matched the same directory twice.
+	for dir in assets/src; do
 		case "$file" in
 		"$dir"/*) return 0 ;;
 		esac
