@@ -658,6 +658,60 @@ cmd_antipatterns() {
 	run php bin/check-test-antipatterns.php "$@"
 }
 
+# Canonical block markup, for the shape that carries it. With no argument the
+# scan reads every templates/, parts/ and patterns/ file, which is what
+# `pre-push` wants; `pre-commit` hands it the staged subset.
+cmd_markup() {
+	step "Canonical block markup"
+	if [[ "$PROJECT_SHAPE" != "theme-block" ]]; then
+		info "${PROJECT_SLUG} is ${PROJECT_SHAPE}; block markup applies to block themes."
+		return 0
+	fi
+	run php bin/check-block-markup.php "$@"
+}
+
+# WCAG AA contrast per style variation. A report, never a failure: an advisory
+# budget that blocks is a lint gate wearing a budget's name.
+cmd_contrast() {
+	step "WCAG AA contrast (report)"
+	if [[ "$PROJECT_SHAPE" != "theme-block" ]]; then
+		info "The contrast report applies to block themes; this project is ${PROJECT_SHAPE}."
+		return 0
+	fi
+	run php bin/check-contrast.php
+}
+
+# Theme Check, soft: the findings print, the exit stays 0. A human decides
+# what a finding means for a client-only theme. The package installs on
+# demand, the same way `wp dist-archive` does.
+THEME_CHECK_PACKAGE="${HARNESS_THEME_CHECK:-wp-cli/theme-check}"
+
+_ensure_theme_check() {
+	if run_sh 'wp help theme check' >/dev/null 2>&1; then
+		return 0
+	fi
+	info "wp theme check is absent; installing ${THEME_CHECK_PACKAGE}."
+	run wp package install "$THEME_CHECK_PACKAGE"
+}
+
+cmd_themecheck() {
+	step "Theme Check (soft)"
+	if [[ "$PROJECT_SHAPE" != "theme-block" ]]; then
+		info "Theme Check applies to themes; this project is a ${PROJECT_KIND}."
+		return 0
+	fi
+	require_tool wp
+	if ! _ensure_theme_check; then
+		info "wp theme check could not be installed; the soft gate reports nothing."
+		return 0
+	fi
+	if run wp theme check "$PROJECT_SLUG"; then
+		return 0
+	fi
+	info "Theme Check reported findings above; this gate is soft by design and never blocks a release."
+	return 0
+}
+
 # Reports, never fails. A prose-only diff is worth a second look -- was the
 # comment wrong, or was it reflowed? -- and a gate that fires wrongly inside a
 # hook is a gate people route around.
@@ -4601,6 +4655,12 @@ ${PROJECT_SLUG} harness ${HARNESS_VERSION} — backend: ${BACKEND:-unresolved}
   bin/harness antipatterns <files…>
                                tests that cannot fail -- literal assertions,
                                skipped without a reason, mocks asserted on
+  bin/harness markup [<files…>]
+                               canonical block markup, block themes only --
+                               blank-line runs, unglued parent HTML, layout
+                               classes in saved markup, raw design values
+  bin/harness contrast          WCAG AA contrast per style variation; a report
+  bin/harness themecheck        Theme Check, soft -- findings print, never blocks
   bin/harness prose [--base=<ref>]
                                comments that changed while the code did not.
                                Reports, never fails
@@ -4657,6 +4717,9 @@ main() {
 	lint:fix) cmd_lint_fix ;;
 	lint:files) cmd_lint_files "$@" ;;
 	antipatterns) cmd_antipatterns "$@" ;;
+	markup) cmd_markup "$@" ;;
+	contrast) cmd_contrast ;;
+	themecheck) cmd_themecheck ;;
 	test:js) cmd_test_js ;;
 	e2e) cmd_e2e "$@" ;;
 	prose) cmd_prose "$@" ;;

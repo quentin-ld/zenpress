@@ -31,6 +31,15 @@ if [[ "plugin" == "plugin" ]]; then
 	"$ROOT/bin/harness" pcp || status=1
 fi
 
+# Block themes only, and both soft on purpose: the contrast report
+# never fails a release, and Theme Check prints its findings and lets a human
+# decide. A gate that blocks on an advisory budget is a lint gate wearing a
+# budget's name.
+if [[ "plugin" == "theme-block" ]]; then
+	"$ROOT/bin/harness" contrast
+	"$ROOT/bin/harness" themecheck
+fi
+
 if [[ $status -ne 0 ]]; then
 	printf '\npre-release failed. Do not tag.\n' >&2
 fi
