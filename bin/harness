@@ -699,10 +699,10 @@ cmd_contrast() {
 THEME_CHECK_PLUGIN="${HARNESS_THEME_CHECK:-theme-check}"
 
 _ensure_theme_check() {
-	if run_sh 'wp help theme check' >/dev/null 2>&1; then
+	if run_sh 'wp help theme-check' >/dev/null 2>&1; then
 		return 0
 	fi
-	info "wp theme check is absent; installing the ${THEME_CHECK_PLUGIN} plugin."
+	info "wp theme-check is absent; installing the ${THEME_CHECK_PLUGIN} plugin."
 	run wp plugin install "$THEME_CHECK_PLUGIN" --activate
 }
 
@@ -717,7 +717,7 @@ cmd_themecheck() {
 		info "wp theme check could not be installed; the soft gate reports nothing."
 		return 0
 	fi
-	if run wp theme check "$PROJECT_SLUG"; then
+	if run wp theme-check run "$PROJECT_SLUG"; then
 		return 0
 	fi
 	info "Theme Check reported findings above; this gate is soft by design and never blocks a release."
