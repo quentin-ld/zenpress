@@ -691,16 +691,19 @@ cmd_contrast() {
 }
 
 # Theme Check, soft: the findings print, the exit stays 0. A human decides
-# what a finding means for a client-only theme. The package installs on
-# demand, the same way `wp dist-archive` does.
-THEME_CHECK_PACKAGE="${HARNESS_THEME_CHECK:-wp-cli/theme-check}"
+# what a finding means for a client-only theme. The command installs on
+# demand, the same way `wp dist-archive` does -- but the command lives in
+# the WordPress.org Theme Check *plugin* (its CLI fires only while the
+# plugin is active; the wp-cli/theme-check package that used to carry it
+# is gone), so what installs on demand is the plugin.
+THEME_CHECK_PLUGIN="${HARNESS_THEME_CHECK:-theme-check}"
 
 _ensure_theme_check() {
 	if run_sh 'wp help theme check' >/dev/null 2>&1; then
 		return 0
 	fi
-	info "wp theme check is absent; installing ${THEME_CHECK_PACKAGE}."
-	run wp package install "$THEME_CHECK_PACKAGE"
+	info "wp theme check is absent; installing the ${THEME_CHECK_PLUGIN} plugin."
+	run wp plugin install "$THEME_CHECK_PLUGIN" --activate
 }
 
 cmd_themecheck() {
