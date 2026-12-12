@@ -62,6 +62,28 @@ the Site Editor and the front end disagree. For a block's own code, read
 5. Look at it: a block theme's real test is the Site Editor and the front end
    agreeing. A template that renders but cannot be edited is not done.
 
+## Bindings, locks, and per-block stylesheets
+
+- **Block Bindings** connect a block attribute to a data source, and the
+  sources are registered ones (`core/post-meta`, `core/pattern-overrides`,
+  post and term data) — a `metadata.bindings` entry naming an unregistered
+  source is markup the editor cannot honour. The binding is written in the
+  block's attribute JSON, never as a hard-coded value beside it.
+- **Pattern overrides** are the pattern's editable fields: the pattern's
+  blocks carry `metadata.name`, the bound attributes declare
+  `core/pattern-overrides`, and an insert from the pattern then exposes
+  those fields without unfastening the structure. A pattern whose fields
+  should vary per insert is a pattern plus overrides, not two patterns.
+- **`templateLock`** belongs where structure must survive editing:
+  `contentOnly` in a pattern or template part keeps the content editable
+  and the tree fixed. Decide it per composition, and write the decision in
+  the file — an unlocked hero is a decision too.
+- **`wp_enqueue_block_style()`** ships a stylesheet only where its block
+  appears, editor and front end alike; the `ver` is the cache story
+  (filemtime of the file, or the theme version). This is how a zero-JS
+  theme keeps its CSS honest: no global stylesheet carrying blocks a page
+  never renders.
+
 ## Failure modes
 
 | symptom | first check |

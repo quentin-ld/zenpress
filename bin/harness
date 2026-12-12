@@ -703,15 +703,471 @@ cmd_roundtrip() {
 	run wp eval-file bin/check-block-roundtrip.php "$@"
 }
 
+# In-memory render: what the file's blocks produce with the
+# site's real callbacks -- parse_blocks, do_blocks, the HTML on stdout. The
+# preview GP AI serves its editor, answered for any file: no post, no
+# write, no database residue. On demand for the same reason as the
+# round-trip: it needs WordPress, and no hook pays that bootstrap.
+cmd_render() {
+	step "In-memory render (parse_blocks to do_blocks)"
+	require_tool wp
+	run wp eval-file bin/render-blocks.php "$@"
+}
+
+# The live registry, dumped for the agents and the design-slice work. The
+# distilled `gutenberg-content` skill says "ask the registry, not the model",
+# and this is the asking: attributes, supports and the dynamic/static nature
+# of a block are facts of the installed WordPress and plugins, not of
+# anyone's memory. The catalog lands in `.cache/` -- gitignored, never shipped
+# -- and is a cache an agent may delete, not state. On demand for the same
+# reason as the round-trip: it needs WordPress, and no hook pays what a
+# WordPress bootstrap costs.
+cmd_blocks() {
+	step "Live block registry -> .cache/blocks-catalog.json"
+	require_tool wp
+	# wp-cli's eval-file refuses flag-shaped arguments even after `--`
+	# (2.12: "unknown --index parameter"), and positional words reach the
+	# script's $args untouched -- so the flags cross as bare words:
+	# --index becomes index. The script accepts both spellings; wp-cli can
+	# only carry one of them.
+	local -a blocks_words=()
+	local blocks_arg
+	for blocks_arg in "$@"; do
+		blocks_words+=("${blocks_arg#--}")
+	done
+	run wp eval-file bin/blocks-catalog.php "${blocks_words[@]}"
+}
+
+# The editor's own comparison, on demand: each block's save() is re-run over
+# the parsed attributes and diffed against the stored markup, which is the one
+# validator that can say "this block would open with a recovery notice". The
+# round-trip gate proves content survives the PHP parser; this one proves the
+# editor agrees with what is stored. The engine is the installed site's own
+# dist scripts under jsdom -- nothing installed, pinned or vendored, and a
+# theme checked against one WordPress is checked by that WordPress's save()
+# functions. Never a hook: it needs a Node process and a DOM, a project with
+# no site above it skips with a sentence, and a hook that is a no-op on the
+# projects that most need their suite is worse than an honest command.
+cmd_validate() {
+	step "Block validity (the editor's save() comparison)"
+	local node_bin
+	node_bin="$(command -v node || true)"
+	if [[ -z "$node_bin" ]]; then
+		info "node is absent from this machine; the validity gate reports nothing."
+		return 0
+	fi
+	run node bin/check-block-validity.mjs "$@"
+}
+
+# The mockup, pre-cut for integration. The design-slice reads the mockup
+# HTML and writes the correspondence table the integration fills: one row
+# per section, one row per effect, with the `needs` column pre-filled by
+# what the effect requires from a zero-JS block theme (a css class, or a
+# JS decision the interactivity API has to own, or drop). The table is a
+# map for the plan column -- `roundtrip` and `validate` judge the markup
+# the plan produces. It needs no WordPress: static analysis of files, so
+# it stays on demand only because a slice is written when a mockup
+# arrives, not on every push.
+cmd_slice() {
+	step "Design slice: mockup -> docs/design-slice.md"
+	run php bin/design-slice.php "$@"
+}
+
+# The cart fixture: the seeded shopper the capture gates need. The cart
+# and checkout routes answer a lie to a sessionless request -- `/cart/`
+# renders the empty-cart shell, `/checkout/` redirects to it -- so a
+# visual pair or a weight report taken against them judges a document the
+# template never produced. The fixture is a project-owned file
+# (`.config/cart-fixture.json`: customer, items), the password lives in
+# the gitignored `.config/wp-tests.env` (WP_CART_PASSWORD), and the seed
+# writes the persistent-cart user meta WooCommerce itself writes, so a
+# capture session with the fixture's cookie loads it on arrival. It mints
+# the site's own `logged_in` cookie for that customer -- the capture
+# session -- and prints it on its last line. A state command: exit 0 when
+# seeded, 1 with a sentence when not. On demand directly, and always
+# before `visual`/`perf` when the fixture file exists, so nobody can
+# capture an empty cart by forgetting to seed one. The seed runs against
+# the WordPress above this project -- the fixture means what the page
+# list means only when that WordPress is the store the list points at
+# (the project's own dev checkout, the one whose store the list names).
+cmd_cart_seed() {
+	step "Cart fixture (seeded shopper for captures)"
+	require_tool wp
+	run wp eval-file bin/cart-seed.php "$@"
+}
+
+# The cart fixture's session, when the project carries one: the seed runs,
+# its output is shown, and the `auth-cookie` line it ends with becomes the
+# capture session the tools carry. The seed mints the site's own
+# `logged_in` cookie for the fixture customer -- a login form is a human's
+# path, and the antispam plugins guard it (a honeypot, a JS-incremented
+# timeout field: a headless capture that fills the form in a second is a
+# spammer by the form's own definition). Prints nothing on the guest path.
+_cart_seed_session() {
+	local seed_out cookie
+	if [[ ! -f .config/cart-fixture.json ]]; then
+		return 1
+	fi
+	seed_out="$(run wp eval-file bin/cart-seed.php)" || return 1
+	printf '%s\n' "$seed_out"
+	cookie="$(sed -n 's/^cart-seed: auth-cookie //p' <<<"$seed_out")"
+	if [[ -z "$cookie" ]]; then
+		return 1
+	fi
+	_CART_SESSION="$cookie"
+	return 0
+}
+
+# Screenshots against a baseline, two viewports. `roundtrip` and
+# `validate` judge markup; this judges pixels -- a template can be
+# canonical, valid, and still wrong against the design, and the one check
+# that catches that is a screenshot pair. The command is the one host-side
+# exemption: the browser lives where the user is (the DDEV web image
+# carries no chromium, and installing one per project is a container image
+# decision the harness does not make for a site), so the runtime stays on
+# the host for it the way `ddev exec` itself does. Captures land in
+# `.cache/visual/{baseline,current}/`, the diff is imagemagick's when it
+# answers, URLs come from `.config/site-urls.txt` or the arguments, and
+# every missing piece is a skip with a sentence. A report, never a failure,
+# unless `--fail-above=<pct>` names the threshold that makes it one.
+# A cart fixture seeds first and its session is presented in every capture
+# context, so the cart routes render the document the pair is asked to
+# judge; a seed that cannot run is a sentence and a guest capture, never
+# a stop.
+cmd_visual() {
+	step "Visual diff (1440x900, 390x844)"
+	_CART_SESSION=""
+	if _cart_seed_session; then
+		info "cart fixture seeded -- captures carry its customer's session"
+	else
+		info "cart fixture not seeded (the report above says why, when there is one) -- captures run as a guest"
+	fi
+	local node_bin
+	node_bin="$(command -v node || true)"
+	if [[ -z "$node_bin" ]]; then
+		node_bin="$(ls -1 "$HOME"/.nvm/versions/node/*/bin/node 2>/dev/null | sort -V | tail -1 || true)"
+	fi
+	if [[ -z "$node_bin" ]]; then
+		info "node is absent from this machine; the visual diff reports nothing."
+		return 0
+	fi
+	# The capture session the seed minted, defined (not read) here: the
+	# browser tool carries it as env.
+	HARNESS_WP_AUTH_COOKIE="$_CART_SESSION"
+	export HARNESS_WP_AUTH_COOKIE
+	_host_exec "$node_bin" bin/visual-check.mjs "$@"
+}
+
+# Rendered page weight: what the URL actually delivers. The inline-budget
+# check reads the build (assets/blocks/*.css against the ~40 KB line core
+# inlines before it externalizes); this reads the delivery -- the HTML, the
+# inline <style> bytes, the linked stylesheets fetched and weighed, the
+# script count the zero-JS default answers to. A report, never a failure:
+# a weight that blocks is a lint gate wearing a budget's name, and the
+# visual gate reads the same page list, so one .config/site-urls.txt serves
+# both halves of the same question: does the template match the design, in
+# pixels and in weight. A cart fixture seeds first and its minted session
+# rides the fetches, so the cart and checkout rows weigh the documents the
+# routes exist to deliver.
+cmd_perf() {
+	step "Rendered page weight (report)"
+	_CART_SESSION=""
+	if _cart_seed_session; then
+		info "cart fixture seeded -- the weight report fetches as its customer"
+	else
+		info "cart fixture not seeded (the report above says why, when there is one) -- fetches run as a guest"
+	fi
+	if [[ -n "$_CART_SESSION" ]]; then
+		run php bin/check-page-weight.php --session-cookie="$_CART_SESSION" "$@"
+		return 0
+	fi
+	run php bin/check-page-weight.php "$@"
+}
+
 # WCAG AA contrast per style variation. A report, never a failure: an advisory
 # budget that blocks is a lint gate wearing a budget's name.
 cmd_contrast() {
+
 	step "WCAG AA contrast (report)"
 	if [[ "$PROJECT_SHAPE" != "theme-block" ]]; then
 		info "The contrast report applies to block themes; this project is ${PROJECT_SHAPE}."
 		return 0
 	fi
 	run php bin/check-contrast.php
+}
+
+# ---------------------------------------------------------------------------
+# The integration methodology: pattern by pattern, then assembly.
+#
+# A mockup is not integrated page by page; it is integrated UNIT by unit —
+# one pattern, part, template or block directory at a time — and every unit
+# carries a control sheet in docs/patterns/<name>.md. The sheet's boxes are
+# the methodology: the three automatic gates (markup, roundtrip, validate)
+# are ticked by `pattern check`; the design boxes (visual 1440/390, gutters,
+# back-office parity, css placement) are ticked by a human WITH evidence;
+# `approved` is ticked last. `pattern gate` — wired into `verify` — refuses
+# a tree where any sheet is not fully ticked, so an unfinished pattern cannot
+# ride a push. Pages are assembled only from approved units.
+PATTERN_SHEET_DIR="docs/patterns"
+
+_pattern_unit_files() {
+	local name="$1" f
+	local -a out=()
+	for f in "patterns/${name}.php" "patterns/${name}.html" "parts/${name}.html" "templates/${name}.html"; do
+		[[ -f "$f" ]] && out+=("$f")
+	done
+	if [[ -d "blocks/${name}" ]]; then
+		while IFS= read -r f; do
+			out+=("$f")
+		done < <(find "blocks/${name}" -type f \( -name '*.php' -o -name '*.html' -o -name '*.json' \) | sort)
+	fi
+	(( ${#out[@]} )) && printf '%s\n' "${out[@]}"
+	return 0
+}
+
+_pattern_sheet_for() {
+	printf '%s/%s.md' "$PATTERN_SHEET_DIR" "$1"
+}
+
+_pattern_new() {
+	local name="${1:-}"
+	[[ "$name" =~ ^[a-z0-9][a-z0-9_-]*$ ]] || fail "usage: bin/harness pattern new <name> (lowercase slug)"
+	local sheet
+	sheet="$(_pattern_sheet_for "$name")"
+	if [[ -f "$sheet" && "${2:-}" != "--force" ]]; then
+		fail "$sheet already exists (use --force to regenerate)"
+	fi
+	local unit
+	unit="$(_pattern_unit_files "$name" | head -1)"
+	mkdir -p "$PATTERN_SHEET_DIR"
+	cat > "$sheet" <<EOF
+# Pattern: ${name}
+
+Unit: \`${unit:-<no file yet — create patterns/${name}.php, parts/${name}.html, templates/${name}.html or blocks/${name}/>}\`
+
+Mockup: \`docs/**/screenshots/maquette/<page>.png\` — slice rows in \`docs/design-slice.md\`
+
+Sync term: \`file + overrides\` — file + reference / file + overrides / wp_block synced / copy; the wp-patterns skill carries the arbitration table. Edit this line if the unit ships as another term.
+
+## Gates (automatic — \`bin/harness pattern check ${name}\`)
+- [ ] markup
+- [ ] roundtrip
+- [ ] validate
+
+## Design conformance (manual — evidence required on the same line)
+- [ ] visual 1440x900
+- [ ] visual 390x844
+- [ ] gutters + alignment
+- [ ] back office parity
+- [ ] css arbitration
+
+## Approved
+- [ ] approved
+
+## Check log
+EOF
+	step "created $sheet"
+}
+
+_pattern_check() {
+	local name="${1:-}"
+	[[ "$name" =~ ^[a-z0-9][a-z0-9_-]*$ ]] || fail "usage: bin/harness pattern check <name>"
+	local sheet
+	sheet="$(_pattern_sheet_for "$name")"
+	[[ -f "$sheet" ]] || fail "no sheet $sheet — create it first: bin/harness pattern new $name"
+	local -a files=()
+	mapfile -t files < <(_pattern_unit_files "$name")
+	(( ${#files[@]} )) || fail "pattern '$name' owns no file under patterns/ parts/ templates/ blocks/"
+	step "pattern check: $name (${files[*]})"
+	local rc_markup=0 rc_roundtrip=0 rc_validate=0
+	run php bin/check-block-markup.php "${files[@]}" || rc_markup=$?
+	require_tool wp
+	run wp eval-file bin/check-block-roundtrip.php "${files[@]}" || rc_roundtrip=$?
+	local node_bin
+	node_bin="$(command -v node || true)"
+	if [[ -n "$node_bin" ]]; then
+		run node bin/check-block-validity.mjs "${files[@]}" || rc_validate=$?
+	else
+		rc_validate=0
+		info "node absent; the save() oracle is skipped for this run."
+	fi
+	local stamp
+	stamp="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+	printf -- '- %s markup=%s roundtrip=%s validate=%s files=%s\n' \
+		"$stamp" \
+		"$([[ $rc_markup -eq 0 ]] && echo ok || echo FAIL)" \
+		"$([[ $rc_roundtrip -eq 0 ]] && echo ok || echo FAIL)" \
+		"$([[ $rc_validate -eq 0 ]] && echo ok || echo FAIL)" \
+		"${files[*]}" >> "$sheet"
+	local tick
+	for tick in markup roundtrip validate; do
+		local rc_var="rc_${tick}"
+		if [[ "${!rc_var}" -eq 0 ]]; then
+			sed -i "0,/^- \[ \] ${tick}\$/s//- [x] ${tick}/" "$sheet"
+		fi
+	done
+	if [[ $rc_markup -ne 0 || $rc_roundtrip -ne 0 || $rc_validate -ne 0 ]]; then
+		fail "pattern '$name': a gate failed — see the log in $sheet; boxes left unticked"
+	fi
+	step "pattern '$name': markup/roundtrip/validate green (visual + design boxes are manual: bin/harness visual, bin/harness layout --live, back office)"
+}
+
+_pattern_list() {
+	step "pattern units (sheet = control sheet exists)"
+	local f name sheet
+	for f in patterns/*.php patterns/*.html parts/*.html templates/*.html; do
+		[[ -e "$f" ]] || continue
+		name="$(basename "$f")"
+		name="${name%.*}"
+		sheet="$(_pattern_sheet_for "$name")"
+		printf '  %-40s %s\n' "$f" "$([[ -f "$sheet" ]] && echo sheet || echo '-')"
+	done
+	local d
+	for d in blocks/*/; do
+		[[ -d "$d" ]] || continue
+		name="$(basename "$d")"
+		sheet="$(_pattern_sheet_for "$name")"
+		printf '  %-40s %s\n' "${d%/}/" "$([[ -f "$sheet" ]] && echo sheet || echo '-')"
+	done
+}
+
+_pattern_status() {
+	step "pattern sheets"
+	local dir="$PROJECT_ROOT/$PATTERN_SHEET_DIR" sheet name total ticked approved
+	[[ -d "$dir" ]] || { info "no $PATTERN_SHEET_DIR — methodology not in use."; return 0; }
+	for sheet in "$dir"/*.md; do
+		[[ -e "$sheet" ]] || continue
+		name="$(basename "$sheet" .md)"
+		total=$(grep -c '^- \[ \|^- \[x\]' "$sheet" || true)
+		ticked=$(grep -c '^- \[x\]' "$sheet" || true)
+		approved=$(grep -q '^- \[x\] approved' "$sheet" && echo yes || echo NO)
+		printf '  %-30s %d/%d boxes  approved=%s\n' "$name" "$ticked" "$total" "$approved"
+	done
+}
+
+_pattern_gate() {
+	local dir="$PROJECT_ROOT/$PATTERN_SHEET_DIR" sheet bad=0
+	if [[ ! -d "$dir" ]]; then
+		info "no $PATTERN_SHEET_DIR — the pattern methodology is not in use here."
+		return 0
+	fi
+	for sheet in "$dir"/*.md; do
+		[[ -e "$sheet" ]] || continue
+		if grep -q '^- \[ \]' "$sheet"; then
+			echo "  UNAPPROVED: ${sheet#"$PROJECT_ROOT"/} still has unticked boxes:"
+			grep -n '^- \[ \]' "$sheet" | sed 's/^/    /'
+			bad=1
+		fi
+		if ! grep -q '^- 20' "$sheet"; then
+			echo "  NO CHECK LOG: ${sheet#"$PROJECT_ROOT"/} — run: bin/harness pattern check $(basename "$sheet" .md)"
+			bad=1
+		fi
+		if ! grep -qE '^Sync term: `?(file \+ reference|file \+ overrides|wp_block synced|copy)' "$sheet"; then
+			echo "  NO SYNC TERM: ${sheet#"$PROJECT_ROOT"/} — declare which composition sync term the unit ships as — the wp-patterns skill's arbitration table names the four terms"
+			bad=1
+		fi
+	done
+	if [[ $bad -eq 1 ]]; then
+		fail "pattern gate: every $PATTERN_SHEET_DIR/*.md must be fully ticked with a check log"
+	fi
+	step "pattern gate: all sheets approved"
+}
+
+cmd_pattern() {
+	local sub="${1:-}"
+	case "$sub" in
+		list | new | check | status | gate) ;;
+		*) fail "usage: bin/harness pattern list|new <name> [--force]|check <name>|status|gate" ;;
+	esac
+	shift
+	case "$sub" in
+		list) _pattern_list "$@" ;;
+		new) _pattern_new "$@" ;;
+		check) _pattern_check "$@" ;;
+		status) _pattern_status ;;
+		gate) _pattern_gate ;;
+	esac
+}
+
+# ---------------------------------------------------------------------------
+# CSS arbitration: `decide` answers where a rule belongs, `audit`
+# checks the tree against the contract. The rules are fixed here so every
+# project answers the same way; a project may add its own notes in
+# .config/css-arbitration.md, which `decide` names when present.
+_css_decide() {
+	local concern="" block="" scope=""
+	while [[ $# -gt 0 ]]; do
+		case "$1" in
+			--concern) concern="$2"; shift 2 ;;
+			--block) block="$2"; shift 2 ;;
+			--scope) scope="$2"; shift 2 ;;
+			*) shift ;;
+		esac
+	done
+	if [[ -f "$PROJECT_ROOT/.config/css-arbitration.md" ]]; then
+		info "project notes present: .config/css-arbitration.md (they win over the built-in table)"
+	fi
+	echo "== arbitration table =="
+	echo "  scope=token      color/spacing/type/radius/border preset  -> theme.json settings (presets)"
+	echo "  scope=element    link/button/heading default             -> theme.json styles.elements"
+	echo "  scope=block      per-block default look, canonical classes -> theme.json styles.blocks[\"<block>\"]"
+	echo "  scope=variation  registered style variation              -> styles/<slug>.json partial"
+	echo "  scope=block-css  what theme.json cannot express (pseudo-classes,"
+	echo "                   descendant/child selectors, container queries,"
+	echo "                   keyframes, overlay states like is-menu-open)  -> assets/blocks/<block-slug>.css,"
+	echo "                   registered in PHP via wp_enqueue_block_style (path => inlined)"
+	echo "  scope=chrome     site header/footer, template-part scaffolding,"
+	echo "  scope=layout     responsive overlay, --wp--custom--page-gutter -> assets/css/global.css (the ONE global sheet)"
+	echo "  scope=never      inline style=\"...\" beyond canonical save() output, <style> in markup, a second global sheet"
+	echo
+	[[ -n "$concern" ]] && echo "concern: $concern"
+	[[ -n "$block" ]] && echo "block:   $block"
+	case "$scope" in
+		token) echo "DECISION: theme.json settings (preset) — editor and front both see it" ;;
+		element) echo "DECISION: theme.json styles.elements — a global element default" ;;
+		block) echo "DECISION: theme.json styles.blocks[\"${block:-<block>}\"] — canonical classes only; if it needs pseudo/child selectors, scope=block-css instead" ;;
+		variation) echo "DECISION: styles/<slug>.json partial — only for a variation the block actually registers" ;;
+		block-css) echo "DECISION: assets/blocks/${block:+$(echo "$block" | tr '/' '-').}css — add it to the wp_enqueue_block_style contract map in PHP, then \`bin/harness css audit\` must stay green" ;;
+		chrome | layout) echo "DECISION: assets/css/global.css — global chrome and layout primitives live in the single global sheet" ;;
+		never) echo "DECISION: nowhere — not allowed; restructure so the value is a preset, a canonical class, or a scoped block stylesheet" ;;
+		*) echo "pass --scope token|element|block|variation|block-css|chrome|layout|never to get the decision" ;;
+	esac
+}
+
+cmd_css() {
+	local sub="${1:-}"
+	case "$sub" in
+		decide | audit) ;;
+		*) fail "usage: bin/harness css decide [--concern ... --block ... --scope ...] | css audit" ;;
+	esac
+	shift
+	case "$sub" in
+		decide) _css_decide "$@" ;;
+		audit)
+			step "CSS arbitration audit (violations exit 1)"
+			if [[ ! -f bin/css-audit.php ]]; then
+				info "css-audit.php is not synced here (block themes only)."
+				return 0
+			fi
+			run php bin/css-audit.php
+			;;
+	esac
+}
+
+# Layout + gutters, host-side like the visual gate: the browser lives where
+# the user is. Static half (theme.json + targets) needs only node.
+cmd_layout() {
+	step "Layout + gutters (theme.json vs targets vs live)"
+	local node_bin
+	node_bin="$(command -v node || true)"
+	if [[ -z "$node_bin" ]]; then
+		node_bin="$(ls -1 "$HOME"/.nvm/versions/node/*/bin/node 2>/dev/null | sort -V | tail -1 || true)"
+	fi
+	if [[ -z "$node_bin" ]]; then
+		info "node is absent from this machine; the layout report reports nothing."
+		return 0
+	fi
+	_host_exec "$node_bin" bin/layout-report.mjs "$@"
 }
 
 # Theme Check, soft: the findings print, the exit stays 0. A human decides
@@ -765,7 +1221,28 @@ _ensure_theme_check() {
 		return 0
 	fi
 	info "wp theme-check is absent; installing the ${THEME_CHECK_PLUGIN} plugin."
+	# The flag arms the cleanup in `cmd_themecheck`: a gate that
+	# installs a plugin on demand and leaves it active behind it has changed
+	# the site it measured, and the peashup site's plugin-count invariant was
+	# broken twice by exactly this residue before the cleanup lived here.
+	_HARNESS_INSTALLED_THEME_CHECK=1
 	run wp plugin install "$THEME_CHECK_PLUGIN" --activate
+}
+
+# The soft gate leaves the site as it found it Only the plugin the
+# gate itself installed is removed -- a site that came with Theme Check keeps
+# it, because the probe in `_ensure_theme_check` answered before the install
+# was reached. Cleanup failure is reported, never fatal: the gate stays soft.
+_harness_themecheck_cleanup() {
+	if [[ "${_HARNESS_INSTALLED_THEME_CHECK:-0}" != "1" ]]; then
+		return 0
+	fi
+	if run wp plugin deactivate "$THEME_CHECK_PLUGIN" && run wp plugin delete "$THEME_CHECK_PLUGIN"; then
+		info "removed the ${THEME_CHECK_PLUGIN} plugin the gate installed; the site is as it was found."
+	else
+		info "could not remove the ${THEME_CHECK_PLUGIN} plugin the gate installed; the site's plugin list has changed."
+	fi
+	_HARNESS_INSTALLED_THEME_CHECK=0
 }
 
 cmd_themecheck() {
@@ -781,9 +1258,11 @@ cmd_themecheck() {
 	fi
 	_prune_before_themecheck
 	if run wp theme-check run "$PROJECT_SLUG"; then
+		_harness_themecheck_cleanup
 		return 0
 	fi
 	info "Theme Check reported findings above; this gate is soft by design and never blocks a release."
+	_harness_themecheck_cleanup
 	return 0
 }
 
@@ -4120,6 +4599,16 @@ cmd_verify() {
 	# anything but `npm run test:all`, which nothing called either.
 	cmd_lint_js
 	cmd_lint_css
+	# When the pattern methodology is in use (docs/patterns/ exists),
+	# the pre-push gate refuses a tree with an unapproved pattern sheet, and
+	# the CSS arbitration audit runs for block themes. Both are file scans,
+	# well inside the hook budget.
+	if [[ -d "$PROJECT_ROOT/docs/patterns" ]]; then
+		cmd_pattern gate
+	fi
+	if [[ -f bin/css-audit.php ]]; then
+		run php bin/css-audit.php
+	fi
 	# `cmd_format` is deliberately absent: `wp-scripts format` always writes, and
 	# a gate must not edit the tree it is judging. It does not need to be here --
 	# `npm run lint` runs `prettier/prettier` as an error through ESLint.
@@ -4219,6 +4708,39 @@ for tool in php composer wp node npm git; do
 	fi
 done
 ')
+	# The site capabilities, one crossing for the whole step. Each
+	# fact decides a tool path an agent takes -- `wp eval-file` versus
+	# `wp post block parse`, abilities versus raw REST, bridge versus no
+	# bridge -- and until this step existed every one of them was discovered
+	# by failing first. Doctor reports and never acts: DDEV owns the
+	# container's WP-CLI, and a runtime that upgrades its own backend broke a
+	# fact-and-not-a-project rule it cannot repair on the next rebuild.
+	step "site capabilities"
+	local site_caps
+	site_caps="$(run_sh '
+printf "wp-cli          %s\n" "$(wp cli version 2>/dev/null)"
+if wp help post block >/dev/null 2>&1; then
+	echo "wp post block   registered (WP-CLI 3.0+)"
+else
+	echo "wp post block   absent -- wp eval-file is the transport"
+fi
+wp eval "\$probe = array(
+	\"wordpress\" => get_bloginfo(\"version\"),
+	\"abilities\" => function_exists(\"wp_register_ability\"),
+	\"mcp_adapter\" => class_exists(\"WP\\\\MCP\\\\Core\\\\McpAdapter\") || is_plugin_active(\"mcp-adapter/mcp-adapter.php\"),
+	\"block_types\" => count( WP_Block_Type_Registry::get_instance()->get_all_registered() ),
+);
+printf(\"wordpress       %s\n\", \$probe[\"wordpress\"]);
+printf(\"abilities api   %s\n\", \$probe[\"abilities\"] ? \"compiled in (WP 6.9+)\" : \"absent\");
+printf(\"mcp-adapter     %s\n\", \$probe[\"mcp_adapter\"] ? \"active -- abilities can be served over MCP\" : \"not active\");
+printf(\"block types     %d registered\n\", \$probe[\"block_types\"]);
+" 2>/dev/null
+' 2>/dev/null || true)"
+	if [[ -n "$site_caps" ]]; then
+		printf '%s\n' "$site_caps" | sed 's/^/  /'
+	else
+		printf '  no readable site in this backend -- capabilities unread.\n'
+	fi
 	step "graft"
 	local graft_bin
 	if graft_bin="$(_graft_bin)"; then
@@ -4740,9 +5262,58 @@ ${PROJECT_SLUG} harness ${HARNESS_VERSION} — backend: ${BACKEND:-unresolved}
                                unbalanced delimiters, a className missing from
                                the markup, freeform HTML, raw design values
   bin/harness roundtrip [<files…>|<post-id>…]
+  bin/harness render <files…>        # WordPress: what does this markup render to, in memory? A report.
                                parse_blocks() -> serialize_blocks() on demand:
                                drift means the next save stores something else.
                                Never a hook -- it needs WordPress
+  bin/harness blocks [--stdout]
+                               the live block registry as JSON, for agents and
+                               design-slice work -> .cache/blocks-catalog.json;
+                               --stdout prints it instead. On demand, never a
+                               hook -- it needs WordPress
+  bin/harness validate [<files…>]
+                               the editor's own save() comparison: the
+                               installed site's block library is loaded under
+                               jsdom and every block in templates/, parts/ and
+                               patterns/ is checked the way the editor checks
+                               it. 0 = no invalid block. On demand, never a
+                               hook -- it needs node and a site above the
+                               project, and skips with a sentence otherwise
+  bin/harness slice <mockup> [--force]
+                               the mockup, pre-cut: a correspondence table
+                               (docs/design-slice.md) with one row per section
+                               and one row per effect, the `needs` column
+                               pre-filled, the `plan` column for the
+                               integration to fill. On demand; --force is the
+                               explicit way to regenerate a filled table
+  bin/harness visual [--baseline] [--fail-above=N] [urls…]
+                               screenshots against .cache/visual/baseline,
+                               1440x900 and 390x844, the host's own chromium;
+                               urls or .config/site-urls.txt. A report,
+                               never a failure, unless --fail-above says so
+  bin/harness perf [urls…]     rendered page weight: html, inline css against
+                               the 40 KB line, linked stylesheets fetched and
+                               weighed, script count; a report, never fails.
+                               Reads the same .config/site-urls.txt
+  bin/harness cart-seed        seed the cart fixture (.config/cart-fixture.json:
+                               customer + items; password: WP_CART_PASSWORD in
+                               .config/wp-tests.env) as the persistent cart of
+                               its customer account, and mint the capture
+                               session the site signs for it -- so visual/perf
+                               capture the cart and checkout documents instead
+                               of the empty-cart shell. State command: 0 seeded,
+                               1 with a sentence. Runs before visual/perf when
+                               the fixture file exists
+  bin/harness pattern <sub>     the integration methodology: pattern by
+                               pattern, then assembly. list | new <name> |
+                               check <name> | status | gate; sheets in
+                               docs/patterns/, the pre-push gate refuses an
+                               unapproved sheet
+  bin/harness css <sub>         where custom CSS lives: decide (the
+                               arbitration table) | audit (violations exit 1)
+  bin/harness layout [--live]   gutters: theme.json layout vs
+                               .config/layout-targets.json vs the live render
+                               at 1440x900 and 390x844; host-side like visual
   bin/harness contrast          WCAG AA contrast per style variation; a report
   bin/harness themecheck        Theme Check, soft -- findings print, never blocks
   bin/harness prose [--base=<ref>]
@@ -4781,9 +5352,17 @@ main() {
 	_init
 	local command="${1:-}"
 	# `help` and an empty command are answered here and cross nothing; every
-	# other command belongs inside the container, and gets there in one crossing.
+	# other command belongs inside the container, and gets there in one
+	# crossing. `visual` is the one host-side exemption, and it is not a
+	# convenience: a browser executable exists only where the user is (the
+	# web image carries no chromium, and a per-project browser is a container
+	# image decision), so the command runs the checker on the host the same
+	# way `ddev exec` itself runs on the host. Every other tool reads the
+	# project through its container; this one renders it through a browser.
 	case "$command" in
 	"" | -h | --help | help) ;;
+	visual) ;;
+	layout) ;;
 	*) _reenter_in_container "$@" ;;
 	esac
 	shift || true
@@ -4803,6 +5382,16 @@ main() {
 	antipatterns) cmd_antipatterns "$@" ;;
 	markup) cmd_markup "$@" ;;
 	roundtrip) cmd_roundtrip "$@" ;;
+	render) cmd_render "$@" ;;
+	blocks) cmd_blocks "$@" ;;
+	validate) cmd_validate "$@" ;;
+	slice) cmd_slice "$@" ;;
+	visual) cmd_visual "$@" ;;
+	cart-seed) cmd_cart_seed "$@" ;;
+	perf) cmd_perf "$@" ;;
+	pattern) cmd_pattern "$@" ;;
+	css) cmd_css "$@" ;;
+	layout) cmd_layout "$@" ;;
 	contrast) cmd_contrast ;;
 	themecheck) cmd_themecheck ;;
 	test:js) cmd_test_js ;;

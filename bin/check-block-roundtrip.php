@@ -87,6 +87,24 @@ $harness_checked = 0;
 $harness_missing = 0;
 $harness_notes   = array();
 
+// A silent coverage drop is a failure, not a shrug. The
+// subject count is the coverage this gate promised the last time it ran on
+// this machine; a template removed from the tree shrinks it, and nothing in
+// the current run says so -- the count that is gone cannot be re-derived
+// from the files that are left. The last count lives in `.cache/`
+// (gitignored, per machine): a fresh checkout starts silent, and deleting
+// the file accepts a drop deliberately, with the message saying how.
+$harness_count_dir  = getcwd() . '/.cache';
+$harness_count_file = $harness_count_dir . '/roundtrip-subject-count';
+$harness_new_count  = count( $harness_subjects );
+$harness_old_count  = is_file( $harness_count_file ) ? (int) file_get_contents( $harness_count_file ) : null;
+$harness_dropped    = null !== $harness_old_count && $harness_new_count < $harness_old_count;
+if ( ! is_dir( $harness_count_dir ) ) {
+	mkdir( $harness_count_dir, 0755, true );
+}
+// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- the runtime writes a project-local cache, gitignored, outside the release tree.
+file_put_contents( $harness_count_file, (string) $harness_new_count );
+
 // A CLI report, not a page: WordPress's escaping layer does not exist here and
 // the text goes to a terminal. `bin/check-block-markup.php` disables the same
 // sniff for the same reason.
@@ -186,5 +204,16 @@ printf(
 	$harness_checked,
 	$harness_drift
 );
+if ( null !== $harness_old_count && (int) $harness_old_count !== $harness_new_count ) {
+	printf(
+		"roundtrip: subject count %d -> %d%s\n",
+		(int) $harness_old_count,
+		$harness_new_count,
+		$harness_dropped ? ' (DROPPED)' : ''
+	);
+}
+if ( $harness_dropped ) {
+	fwrite( STDERR, "roundtrip: the subject count silently dropped from {$harness_old_count} to {$harness_new_count} -- coverage shrank. If the drop is intended, delete .cache/roundtrip-subject-count and run again.\n" );
+}
 // phpcs:enable WordPress.Security.EscapeOutput, WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
-exit( $harness_drift > 0 || $harness_missing > 0 ? 1 : 0 );
+exit( $harness_drift > 0 || $harness_missing > 0 || $harness_dropped ? 1 : 0 );
