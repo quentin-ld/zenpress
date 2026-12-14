@@ -418,6 +418,41 @@ function block_markup_scan_structure( string $path, string $text, array &$errors
 					$harness_ref = isset( $attrs['ref'] ) ? (int) $attrs['ref'] : 0;
 					$add( 'synced-block-reference', (int) $token['offset'], 'wp:block ref ' . $harness_ref . ' -- the wp_block sync term; the unit sheet must declare it', true );
 				}
+				// core/html is the escape hatch: whatever it carries is raw text
+				// the editor and the client cannot edit as blocks. It is allowed
+				// ONLY with a justification -- the block's metadata.name saying why
+				// no native block fits -- or in a file listed in
+				// .config/core-html-allowlist.txt (declared debt, warning until the
+				// repass removes the line). Anything else is an error. The global
+				// ceiling lives in .config/core-html-budget.txt (see below).
+				if ( 'core/html' === $delimiter['name'] ) {
+					global $harness_root, $harness_core_html_count;
+					$harness_core_html_count++;
+					static $harness_allow = null;
+					if ( null === $harness_allow ) {
+						$harness_allow      = array();
+						$harness_allow_file = $harness_root . '/.config/core-html-allowlist.txt';
+						if ( is_file( $harness_allow_file ) ) {
+							foreach ( file( $harness_allow_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES ) as $harness_line ) {
+								$harness_line = trim( (string) $harness_line );
+								if ( '' !== $harness_line && '#' !== $harness_line[0] ) {
+									$harness_allow[] = $harness_line;
+								}
+							}
+						}
+					}
+					$harness_rel  = ltrim( str_replace( $harness_root, '', (string) $path ), '/' );
+					$harness_just = isset( $attrs['metadata']['name'] ) && is_string( $attrs['metadata']['name'] ) && '' !== trim( $attrs['metadata']['name'] )
+						? trim( $attrs['metadata']['name'] )
+						: null;
+					$harness_ok   = in_array( $harness_rel, $harness_allow, true ) || null !== $harness_just;
+					$add(
+						'core-html-block',
+						(int) $token['offset'],
+						'core/html carries raw HTML the editor and the client cannot edit as blocks -- replace with native blocks + classes; allowed only with a metadata.name justification ("' . (string) $harness_just . '") or while the file is in .config/core-html-allowlist.txt; the ceiling is .config/core-html-budget.txt',
+						$harness_ok
+					);
+				}
 				// A media id is a fact of one site's media library: a
 				// pattern that ships one renders broken on every other site.
 				// Reported in patterns/ only -- templates and parts are the
@@ -473,6 +508,7 @@ function block_markup_scan_json( string $path, string $text, array &$errors ): v
 
 $harness_errors = array();
 $harness_warns  = array();
+$harness_core_html_count = 0;
 foreach ( block_markup_files( $harness_root, $harness_inputs ) as $harness_path ) {
 	$harness_text  = (string) file_get_contents( $harness_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Standalone CLI checker: WordPress is never loaded here, so WP_Filesystem does not exist. This is the whole point of the file.
 	$harness_lines = explode( "\n", $harness_text );
@@ -562,6 +598,25 @@ foreach ( block_markup_files( $harness_root, $harness_inputs ) as $harness_path 
 	}
 
 	block_markup_scan_structure( $harness_path, $harness_text, $harness_errors, $harness_warns );
+}
+
+// The global ceiling on core/html: .config/core-html-budget.txt
+// holds one integer, the maximum number of core/html blocks the tree may
+// carry. It only makes sense on a full-tree scan (no file arguments -- a
+// staged subset cannot know the total), and it only ever ratchets down: the
+// repass replaces uses with native blocks and lowers the number.
+if ( array() === $harness_inputs ) {
+	$harness_budget_file = $harness_root . '/.config/core-html-budget.txt';
+	if ( is_file( $harness_budget_file ) ) {
+		$harness_budget = (int) trim( (string) file_get_contents( $harness_budget_file ) );
+		if ( $harness_core_html_count > $harness_budget ) {
+			$harness_errors[] = sprintf(
+				'.config/core-html-budget.txt  [core-html-budget]  %d core/html block(s) in the tree, budget is %d -- replace with native blocks and lower the budget',
+				$harness_core_html_count,
+				$harness_budget
+			);
+		}
+	}
 }
 
 // This block reports to STDOUT/STDERR through PHP's own functions. The script

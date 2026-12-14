@@ -1,5 +1,5 @@
 {
-  "commit": "a307416",
+  "commit": "840beff",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -43,7 +43,7 @@
     },
     ".agents/skills/mutation-testing/SKILL.md": {
       "class": "owned",
-      "sha256": "70fa0b091f23b13d98d8689455b6eae281b3de4952fed29fee2acf47c1863d27"
+      "sha256": "44314d06579b706f2e64ed8bfe075af8b6ff45804357b42e4037eb14ea28e111"
     },
     ".agents/skills/qa/SKILL.md": {
       "class": "owned",
@@ -105,9 +105,13 @@
       "class": "owned",
       "sha256": "2d5fef8cc5e85d790dcfeb1c969897c18fa5bc27bd8dbc1361361924c635f1bd"
     },
+    ".agents/skills/writing-for-agents/SKILL.md": {
+      "class": "owned",
+      "sha256": "8e47e2e6440a389199aae266fce9033dccfc1372d53d80cc2aa6ae8c7da8b9ae"
+    },
     ".agents/skills/writing/SKILL.md": {
       "class": "owned",
-      "sha256": "834b67fcff03369b724938509b24f1c96ecb7ac344a1ada53e1177babb452d46"
+      "sha256": "0a99408d78d18cddbfd17c801efa145ddec0f753f7ac5d536279d5acf5f9901b"
     },
     ".agents/skills/writing/references/developer-content.md": {
       "class": "owned",
@@ -307,7 +311,7 @@
     },
     "bin/check-block-markup.php": {
       "class": "owned",
-      "sha256": "b2dcb268f44c124b50dd57d4e24078b6cf27867c569d181e7178b09f0c2c7b8e"
+      "sha256": "1015f36f639adeeb93031f386a13e52e5405abbad8dc33a2d89b3ea85ed5ca30"
     },
     "bin/check-block-roundtrip.php": {
       "class": "owned",
@@ -339,7 +343,7 @@
     },
     "bin/harness": {
       "class": "owned",
-      "sha256": "b8ed3238d3c31c6eaa34b3166be18b0daf7620bd97b158c95f2050c13f86c81f"
+      "sha256": "0a120ed678ad50f638dc86c1c143592eacc0dd8549ad72411a606fddb410c6d9"
     },
     "bin/install-wp-tests.sh": {
       "class": "owned",
@@ -347,7 +351,7 @@
     },
     "bin/visual-check.mjs": {
       "class": "owned",
-      "sha256": "1ef6d3814ccb0cee2732478ef52f5b1e4a1ac4472fa6227c756b395385e1e908"
+      "sha256": "e12624a89a968a290615295569e399853ccab3ce4d621251ed121b8562134842"
     },
     "composer.json": {
       "class": "merge",

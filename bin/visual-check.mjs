@@ -58,6 +58,8 @@ for (const arg of args) {
     flags.baseline = true;
   } else if (arg.startsWith('--fail-above=')) {
     flags.failAbove = Number.parseFloat(arg.slice('--fail-above='.length));
+  } else if (arg.startsWith('--mockup=')) {
+    flags.mockup = arg.slice('--mockup='.length);
   } else if (arg.startsWith('--wait=')) {
     flags.wait = Number.parseInt(arg.slice('--wait='.length), 10);
   } else {
@@ -130,6 +132,11 @@ const VIEWPORTS = [
   { label: '390x844', width: 390, height: 844 },
 ];
 
+// The mockup pair: the maquette PNGs are 1440x3200 window captures at device
+// scale 0.5, so a mockup-mode capture uses exactly that — same window, same
+// scale, no full page — and the two PNGs are pixel-comparable as shot.
+const MOCKUP_VIEWPORT = { label: 'mockup', width: 1440, height: 3200, dsf: 0.5 };
+
 // --- where captures land -----------------------------------------------------
 const base = path.join(projectRoot, '.cache', 'visual');
 const baselineDir = path.join(base, 'baseline');
@@ -173,7 +180,7 @@ const browser = await playwright.chromium.launch({
 const capture = async (url, viewport) => {
   const context = await browser.newContext({
     viewport: { width: viewport.width, height: viewport.height },
-    deviceScaleFactor: 1,
+    deviceScaleFactor: viewport.dsf ?? 1,
     reducedMotion: 'reduce',
   });
   if (authCookie) {
@@ -199,15 +206,16 @@ const capture = async (url, viewport) => {
         '*, *::before, *::after { animation-play-state: paused !important; transition: none !important; caret-color: transparent !important; }',
     });
     await page.waitForTimeout(waitMs);
-    return await page.screenshot({ fullPage: true });
+    return await page.screenshot({ fullPage: !flags.mockup });
   } finally {
     await context.close();
   }
 };
 
 const rows = [];
+const viewports = flags.mockup ? [MOCKUP_VIEWPORT] : VIEWPORTS;
 for (const url of urls) {
-  for (const viewport of VIEWPORTS) {
+  for (const viewport of viewports) {
     try {
       const bytes = await capture(url, viewport);
       const target = path.join(flags.baseline ? baselineDir : currentDir, slug(url, viewport));
@@ -224,8 +232,10 @@ await browser.close();
 const hasCompare = spawnSync('compare', ['-version'], { encoding: 'utf8' }).status === 0;
 
 let exit = SKIP;
+const mockupDir = path.join(base, 'mockup');
+if (flags.mockup) mkdirSync(mockupDir, { recursive: true });
 process.stdout.write(
-  `visual: ${rows.length} capture(s), ${VIEWPORTS.length} viewport(s), ${flags.baseline ? 'baseline written' : hasCompare ? 'diffed against baseline' : 'captured (no comparator: imagemagick compare is absent; the baseline is saved)'}${authCookie ? ', as the cart-fixture customer' : ', as a guest'}\n`
+  `visual: ${rows.length} capture(s), ${viewports.length} viewport(s), ${flags.mockup ? `diffed against mockup ${flags.mockup}` : flags.baseline ? 'baseline written' : hasCompare ? 'diffed against baseline' : 'captured (no comparator: imagemagick compare is absent; the baseline is saved)'}${authCookie ? ', as the cart-fixture customer' : ', as a guest'}\n`
 );
 
 for (const row of rows) {
@@ -237,8 +247,14 @@ for (const row of rows) {
     process.stdout.write(`  ${row.url}  ${row.viewport.label}  baseline\n`);
     continue;
   }
-  const baseline = path.join(baselineDir, path.basename(row.target));
-  if (!existsSync(baseline)) {
+  // Mockup mode: the reference is the maquette PNG itself, not a self-baseline.
+  // The side-by-side montage is the evidence an agent can actually read.
+  const reference = flags.mockup ? path.resolve(projectRoot, flags.mockup) : path.join(baselineDir, path.basename(row.target));
+  if (flags.mockup && !existsSync(reference)) {
+    process.stdout.write(`  ${row.url}  mockup PNG not found: ${flags.mockup}\n`);
+    continue;
+  }
+  if (!flags.mockup && !existsSync(reference)) {
     process.stdout.write(`  ${row.url}  ${row.viewport.label}  no baseline — run: bin/harness visual --baseline\n`);
     continue;
   }
@@ -248,7 +264,7 @@ for (const row of rows) {
   }
   const result = spawnSync(
     'compare',
-    ['-metric', 'AE', baseline, row.target, 'null:'],
+    ['-metric', 'AE', reference, row.target, 'null:'],
     { encoding: 'utf8' }
   );
   const differed = Number.parseFloat(String(result.stderr).trim());
@@ -263,7 +279,13 @@ for (const row of rows) {
     percent <= 0.01
       ? 'identical'
       : `${percent.toFixed(2)}% of pixels differ`;
-  process.stdout.write(`  ${row.url}  ${row.viewport.label}  ${verdict}\n`);
+  process.stdout.write(`  ${row.url}  ${row.viewport.label}  ${verdict}${flags.mockup ? ' vs mockup' : ''}\n`);
+  if (flags.mockup && hasCompare) {
+    // side-by-side evidence: mockup left, live right, same scale
+    const side = path.join(mockupDir, `${slugFor(row.url, row.viewport)}-sidebyside.png`);
+    spawnSync('montage', [reference, row.target, '-tile', '2x1', '-geometry', '+4+4', side], { encoding: 'utf8' });
+    if (existsSync(side)) process.stdout.write(`    side-by-side: ${path.relative(projectRoot, side)}\n`);
+  }
   if (Number.isFinite(flags.failAbove) && percent > flags.failAbove) {
     exit = FAIL;
   }

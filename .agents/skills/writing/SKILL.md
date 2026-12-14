@@ -192,6 +192,17 @@ The tells, in rough order of how often they appear here:
 - **The em-dash tic.** Used correctly, it is punctuation. Used every other
   sentence, it is a fingerprint.
 - **The unearned emphasis.** Bold on a phrase that is not the point.
+- **The verb staccato chain.** "I frame it, I fix it, it's done." Three
+  coordinated clauses, same subject, same rhythm, no subordination: an
+  ornamental triple in verb form, reads like a slide, not a sentence.
+  Fix with one built sentence (subordinate first, then coordinate). Short
+  cadence belongs to headings and slogans, not paragraph prose.
+- **The dislocated sentence.** "It's the form that broke." Spoken English
+  tolerates right-dislocation and the cleft that exists only to delay the
+  subject; on the page it reads as a writer performing style. Same family:
+  the full clause postponed for effect, the object doing a person's job
+  when it's the visitor who acts. Put the subject first, give every verb
+  its real actor, let subordinate clauses do the moving.
 
 ## What to do instead
 

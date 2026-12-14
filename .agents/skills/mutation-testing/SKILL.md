@@ -1,8 +1,14 @@
 ---
 name: mutation-testing
 description: >-
-  Turn surviving mutants into better tests or bug reports: on a survivor, a red
-  MSI gate, or before a threshold drops.
+  Run mutation testing on a change and judge what survives: which mutants the
+  suite failed to kill, and whether each survivor is a missing test or a real
+  bug. Use when a green suite still needs proving it can fail, on a red MSI
+  gate, or before a coverage number is trusted.
+source: >-
+  distilled from trailofbits/skills/mutation-testing (https://raw.githubusercontent.com/trailofbits/skills/main/plugins/mutation-testing/skills/mutation-testing/SKILL.md)
+  sha256 20e6ee2b6cec91bad7572dea966b5fce1e50f9ef8d4bf2e4ba69ac9b679792ff
+  fetched 2026-09-24T13:55:11Z
 ---
 
 # Mutation testing
