@@ -1,5 +1,5 @@
 {
-  "commit": "43dbd38",
+  "commit": "d6e5d07",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -32,10 +32,6 @@
     ".agents/skills/gutenberg-content/SKILL.md": {
       "class": "owned",
       "sha256": "a9839a32e661c45e7b2d8d345e8c669c8669b2262a031cfbcbe9b521df051c9f"
-    },
-    ".agents/skills/humaniseur-fr-cloud/SKILL.md": {
-      "class": "owned",
-      "sha256": "65ec0569165602c0cf2ffe2244909d444303aa01ce9fcb36cbbf6b2b108751f2"
     },
     ".agents/skills/humaniseur-fr/SKILL.md": {
       "class": "owned",
