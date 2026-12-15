@@ -1,5 +1,5 @@
 {
-  "commit": "36e6ac3",
+  "commit": "2ab5813",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -11,27 +11,27 @@
     },
     ".agents/skills/ai-block-integration/SKILL.md": {
       "class": "owned",
-      "sha256": "fcf3532264c3b0f4473c1d41c0e38ee7910738eb01d40b1c8c7d59993a7bb7e6"
+      "sha256": "9e04bd5151b5d28453c1099b46620214426a810bc3f3ad3e0c82937ec1152ec1"
     },
     ".agents/skills/architect/SKILL.md": {
       "class": "owned",
-      "sha256": "d3e40f446f074b8253207124e560bf5fd22bb51dca3daacfe009f3434650acb3"
+      "sha256": "aa4173222a7bc49816542280a4df205b17aad26aa9f0160f78d8fb5b9f53ae36"
     },
     ".agents/skills/documentation/SKILL.md": {
       "class": "owned",
-      "sha256": "902c4bdb635f42715c5fbc6fc5f6e232fb558e3ef7d522e300adfff6bd71a148"
+      "sha256": "b0d07ab0625e49b504bac223e80a35d4e33ab0a8ec2d33e3323244d673bac850"
     },
     ".agents/skills/graft/SKILL.md": {
       "class": "owned",
-      "sha256": "8e1a3dc4ed4a88163cd0cb0b72b06f13539a8ce65af7006e8ab6bac059db0ff7"
+      "sha256": "565f1941a844ecc2d37957d02570e40ee4dd8449b0bffaa0eb17c7bd2864ae2a"
     },
     ".agents/skills/grilling/SKILL.md": {
       "class": "owned",
-      "sha256": "d0a97977e0d805182ff538d332a159fed29b300c5cea54fb97d3c87afa600f7b"
+      "sha256": "1bb4ffee2e15bd8e847ed6ec557179f7d79e64555cd9c442750be554a7561d1e"
     },
     ".agents/skills/gutenberg-content/SKILL.md": {
       "class": "owned",
-      "sha256": "fca5b610a035ef54a043d47134361c37a149213e5a9854fb1d86d19a87654c0c"
+      "sha256": "a9839a32e661c45e7b2d8d345e8c669c8669b2262a031cfbcbe9b521df051c9f"
     },
     ".agents/skills/humaniseur-fr-cloud/SKILL.md": {
       "class": "owned",
@@ -39,83 +39,83 @@
     },
     ".agents/skills/humaniseur-fr/SKILL.md": {
       "class": "owned",
-      "sha256": "83fdbfc3fe1e8ccc597670ffdbf0f8fdf7caa6f5e6a24208dc87c7d34dc51083"
+      "sha256": "cb0d06edf01c31b61c300f3e6c690308eb275b67adb9fbc654f4e6103c6b0a4c"
     },
     ".agents/skills/humanizer/SKILL.md": {
       "class": "owned",
-      "sha256": "9f3363ab34d40b7e84819048b49fd1807139b53d10b80b8d643ff2f584c92442"
+      "sha256": "5b10f1b704982d01fbf2113bf95c85c2459bac70dd116c858d5107d2c3d7eec9"
     },
     ".agents/skills/mutation-testing/SKILL.md": {
       "class": "owned",
-      "sha256": "77a1932debe77bfbc71ae0ca7f33aadbf759f1cac2815eb2e2809cd3b90ac224"
+      "sha256": "ba14540ff29f3e0d63f8450437393d8ade435417ce16caab87b8e92a4cc84009"
     },
     ".agents/skills/qa/SKILL.md": {
       "class": "owned",
-      "sha256": "1b0ec08016a04f2d4f5dd0e4de8db39409455f771d03f227034c156d8f4a2349"
+      "sha256": "cba4b556b313962d0bd40ade6b5e975b9aa06f229185ab474b2590f19e1ec076"
     },
     ".agents/skills/release/SKILL.md": {
       "class": "owned",
-      "sha256": "6d232badd07dff2d66125071be54a7af90e11f40d12b27e0d38f923f3e3e6712"
+      "sha256": "b86931c926fa321e7c617e8d25bb3d6d2f258ff2beb12053e3b7d484e9218a26"
     },
     ".agents/skills/resume/SKILL.md": {
       "class": "owned",
-      "sha256": "a5fb790fc7f2e6a7952712afc9460909f5309263c75c9d0340fcac5599b811e4"
+      "sha256": "6bc4ca13ed2da7af876812ee15722d84d1749d1f05f248251c4f5dca74688465"
     },
     ".agents/skills/reviewer/SKILL.md": {
       "class": "owned",
-      "sha256": "1a1222406b77b67b473b8b80ef04e0b0fa81c380cbd7afe4582924b28e6b5f8e"
+      "sha256": "825edcc3d9b732f9b45f45c29b2d16eef54ec92d5a283c397ae871c9d007cda1"
     },
     ".agents/skills/security/SKILL.md": {
       "class": "owned",
-      "sha256": "4ee1e19990919e02e5cbfc55c9ee05a961288369e061f4b619ba8bba85731a3d"
+      "sha256": "2c16178ebed93ef155732adcb5398a4b955f694e73b3b73b4223a2020fd86bbb"
     },
     ".agents/skills/test-author/SKILL.md": {
       "class": "owned",
-      "sha256": "451d4f34b0cd5abd65ace63db0fb447840907605fa011f68fb3a013e85abec38"
+      "sha256": "756eeab1c39bdaf4f74f7cfa53e4f4c2a010ade386c57bbfa8c4e95364459e30"
     },
     ".agents/skills/translation/SKILL.md": {
       "class": "owned",
-      "sha256": "f331dad8b28d4117d4f54a8057c22efed5e41d6def0b668a80b7f6477cdcf81e"
+      "sha256": "98aa2ebbab6a316c489eb9454cef62a80c8af51a27f7477bdc7db3c10c1977f1"
     },
     ".agents/skills/updater/SKILL.md": {
       "class": "owned",
-      "sha256": "698481733f879404a89fba9176d5b66f4d4fa3055e8b9d17a6788a78f9001804"
+      "sha256": "f9b590f60991063222449d16da17139fa1f8b5e51aab8c0046039ab40d7bc9b0"
     },
     ".agents/skills/user-docs/SKILL.md": {
       "class": "owned",
-      "sha256": "e4b5763884cc5a20131c1bf433d58c598e0ad2bb686dc5b1310d93e5b2d842ac"
+      "sha256": "97d08d9c1e30a60b9682c7599e7a16e186d9f60d1f6b8b985db9ac71456350a9"
     },
     ".agents/skills/wp-abilities-api/SKILL.md": {
       "class": "owned",
-      "sha256": "7d85ade4471ba19fa7fd1045c2951b6db01f65d549328cbda1ef15a7e9097014"
+      "sha256": "a3034908756c5f16ca6aa4e44a9e504cb79120595af4db7178cdfaf83afa8c73"
     },
     ".agents/skills/wp-abilities-verify/SKILL.md": {
       "class": "owned",
-      "sha256": "9f7e9780a526fbcd510552da00e61af2046eafe7a4eb82dedd39f5eb11a204a8"
+      "sha256": "63d0b9817cce86ae0ff2ce8cdd948801098ea8148fe27d5c0e80b583bcb4b682"
     },
     ".agents/skills/wp-ability-development/SKILL.md": {
       "class": "owned",
-      "sha256": "09d6ce5e07c61f2d85447198ad5a5947a96ed420a43cbc97f4f318f705989c0f"
+      "sha256": "0371a78aae9d51f18146b96c7c768bee3f55c07b4f400271a1139ecbeb65c68c"
     },
     ".agents/skills/wp-block-development/SKILL.md": {
       "class": "owned",
-      "sha256": "029df71e04ad79bdd051f2c3a713b0cfe201de99dcd19bbd341b7f958039386f"
+      "sha256": "87b4c33f84e9d40bd18e48dd31b35d483385ad0000d3e3db8332b227085c0c92"
     },
     ".agents/skills/wp-block-themes/SKILL.md": {
       "class": "owned",
-      "sha256": "0340f0f8e40593145887264304931f3b1da3495c2da1e8b3afa724262b43f489"
+      "sha256": "fb0bf47c2fafba3578511e4eb0a02095edd1db096fa5eb7b9351cd592c950bd0"
     },
     ".agents/skills/wp-patterns/SKILL.md": {
       "class": "owned",
-      "sha256": "62e69b293db47865186d4007445471403eec49deab90c1e0858dddbfd1b2a047"
+      "sha256": "07625a7be782a532f97ec0603e35bfc2b0d7e25d99cec52b626290ec1ffaa5c6"
     },
     ".agents/skills/writing-for-agents/SKILL.md": {
       "class": "owned",
-      "sha256": "f254d292053198a5d3a6a0928f1f260e411f7488d4fe0519084efda561b35878"
+      "sha256": "3a7975bd87bdcb72bcf5e6f3d17cc3dd63c6c6b9fd5fb9c5923b98a8107db7b4"
     },
     ".agents/skills/writing/SKILL.md": {
       "class": "owned",
-      "sha256": "0a99408d78d18cddbfd17c801efa145ddec0f753f7ac5d536279d5acf5f9901b"
+      "sha256": "13953b48228c682948393c6076f3a06ddb1a631011b67968985ab2d794528604"
     },
     ".agents/skills/writing/references/developer-content.md": {
       "class": "owned",

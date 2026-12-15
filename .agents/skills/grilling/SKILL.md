@@ -1,8 +1,11 @@
 ---
 name: grilling
 description: >-
-  Stress-test the owner's plan, decision or idea by interviewing them to a
-  shared understanding before any work starts.
+  Does stress-test a plan, decision or idea by interviewing the owner to a
+  shared understanding before any work starts, recording each question and the
+  decision it settled. Use when a request is vague, contested or high-stakes and
+  needs structured questioning before planning begins. Not for planning or
+  executing the work itself (architect) or reviewing finished code (reviewer).
 ---
 
 # Grilling

@@ -1,9 +1,12 @@
 ---
 name: gutenberg-content
 description: >-
-  Write block markup that opens cleanly: the serialization grammar, the rules that
-  cause "Attempt Block Recovery", and the per-block traps. Use whenever block
-  markup is typed by hand or by a model, in a pattern, a template or a page.
+  Does write block markup that opens cleanly in the editor: the serialization
+  grammar, attribute quoting, comment delimiters and the per-block traps that
+  cause Attempt Block Recovery. Use when typing block markup by hand or checking
+  model-generated markup in a pattern, template or page. Not for a block's own
+  code and schema (wp-block-development) or for getting AI content into pages
+  (ai-block-integration).
 ---
 
 # Block content

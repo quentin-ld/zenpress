@@ -1,8 +1,12 @@
 ---
 name: architect
 description: >-
-  Run a full dev cycle on one change: clarify, plan, execute, lint, fix. Start
-  every change here.
+  Does run a full dev cycle on one change: clarify the requirements, research
+  through the graft code graph, write the plan and task file, then execute, lint
+  and fix. Use when starting any new change, feature, bug fix or refactor in a
+  project, especially when the scope is unclear or spans several files. Not for
+  reviewing finished code (reviewer), resuming an existing task file (resume),
+  or shipping a release (release).
 ---
 
 # Architect

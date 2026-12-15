@@ -1,8 +1,11 @@
 ---
 name: translation
 description: >-
-  Translate between French and US English — i18n strings, a French reply to the
-  owner, an existing translation.
+  Does translate between French and US English: catalog strings judged for
+  equivalence with placeholders intact, and fresh French prose judged for
+  register without a source text. Use on i18n strings, .po targets, and replies
+  written in the other language. Not for removing AI tells (humanizer,
+  humaniseur-fr) or writing original prose (writing).
 ---
 
 # Translation

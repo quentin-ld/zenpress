@@ -1,8 +1,13 @@
 ---
 name: release
 description: >-
-  Cut a release: version bump, readme.txt, changelog, build, Plugin Check, zip.
-  The owner must authorize the bump.
+  Does cut a release end to end: version bump in lockstep across the plugin
+  header, readme.txt Stable tag and package manifests, changelog, build, Plugin
+  Check and the distributable zip, only with the owner's explicit authorization
+  in the thread. Use when a dev cycle is complete and the owner asks to ship:
+  bump the version everywhere, update readme.txt and changelog, build and
+  package. Not for day-to-day changes, or for any version bump without owner
+  authorization.
 ---
 
 # Release

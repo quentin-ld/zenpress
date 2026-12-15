@@ -1,10 +1,11 @@
 ---
 name: wp-ability-development
 description: >-
-  Design a WordPress ability: the caller's task as the contract, small strict
-  schemas, one predictable success shape, honest annotations, and permissions
-  enforced during execution. Use when deciding what an ability accepts, returns,
-  or does — including the ones a site registers for its agents.
+  Does design a WordPress ability as a contract for machine callers: small
+  strict schemas, one predictable success shape, honest annotations, permissions
+  enforced during execution. Use when deciding what an ability accepts, returns
+  or does. Not for registration (wp-abilities-api) or verification
+  (wp-abilities-verify).
 ---
 
 # Ability development

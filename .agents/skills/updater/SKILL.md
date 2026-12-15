@@ -1,8 +1,12 @@
 ---
 name: updater
 description: >-
-  Give a project a GitHub-releases updater. Use when a release ships unoffered,
-  or a hand-copied updater moves to vendor/.
+  Does give a project a self-hosted GitHub-releases updater:
+  plugin-update-checker as a Composer dependency, one fine-grained read-only
+  token per project, and a release workflow whose asset pattern the checker can
+  see. Use when a release ships without an updater or a hand-copied updater
+  moves to vendor/. Not for cutting the release (release) or auditing the token
+  chain (security).
 ---
 
 # Updater — a project that installs its own releases

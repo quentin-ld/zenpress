@@ -1,8 +1,11 @@
 ---
 name: humaniseur-fr
 description: >-
-  Remove AI tells from French prose without lowering its register — a reply, a
-  `.po` target, a French post.
+  Does remove AI tells from French prose without lowering its register: pattern
+  dose and co-occurrence, staccato, em dashes, anglicisms, inflated synonyms.
+  Use on any French text an agent writes or reviews: a reply, a .po target, a
+  French post, sales copy. Not for English text (humanizer) or for moving a
+  string between languages (translation).
 ---
 
 # Humaniseur FR

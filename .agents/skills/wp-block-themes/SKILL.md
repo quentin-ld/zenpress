@@ -1,9 +1,11 @@
 ---
 name: wp-block-themes
 description: >-
-  Work on a block theme: theme.json settings versus styles, templates, parts,
-  patterns, style variations, and why an edit looks ignored. Use when the theme is
-  the subject, not a plugin's block code.
+  Does work on a block theme: theme.json settings versus styles, templates,
+  parts, patterns, style variations, and why an edit looks ignored. Use when the
+  change is in theme.json, templates/*.html, parts/*.html, patterns/*.php or
+  styles/*.json, or when a colour or font does not apply. Not for a plugin's
+  block code (wp-block-development).
 ---
 
 # Block themes

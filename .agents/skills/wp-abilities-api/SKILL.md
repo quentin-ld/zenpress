@@ -1,9 +1,11 @@
 ---
 name: wp-abilities-api
 description: >-
-  Register WordPress abilities and ability categories, expose them over REST, and
-  check their permissions. Use when a plugin must publish a capability for clients
-  instead of hard-coding it into a chat UI or an MCP server.
+  Does register WordPress abilities and ability categories with input and output
+  schemas, permission callbacks and REST exposure. Use when a plugin must
+  publish a capability for machine clients, an MCP server, a chat UI or a
+  command palette, instead of hard-coding it. Not for verifying registrations
+  (wp-abilities-verify) or designing the contract (wp-ability-development).
 ---
 
 # Abilities API

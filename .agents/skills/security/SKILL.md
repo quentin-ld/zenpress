@@ -1,8 +1,14 @@
 ---
 name: security
 description: >-
-  Standalone security audit of a feature or file set: severity-ranked findings
-  and remediation tasks.
+  Does run a standalone security audit of a feature, file set or whole attack
+  surface: input sanitization, nonces, REST permissions, output escaping,
+  prepared SQL statements, capabilities, multisite, ABSPATH guards, SSRF-safe
+  remote calls, and agent write paths where site content is untrusted data. Use
+  when asked to audit the security of code, a diff, a REST endpoint, or an
+  agent-facing write surface, and to produce severity-ranked findings with
+  remediation tasks. Not for general QA (qa), integration review (reviewer), or
+  applying the fixes.
 ---
 
 # Security Auditor

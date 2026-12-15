@@ -1,8 +1,13 @@
 ---
 name: graft
 description: >-
-  Locate and understand code through the project's graft graph before reading:
-  where-is-X, how-does-Y or what-calls-Z.
+  Does answer where-is-X, how-does-Y-work and what-calls-Z from the repo's code
+  graph in under a second, returning exact file:line spans instead of whole-file
+  reads. Use when locating a symbol, tracing callers, skimming a file skeleton,
+  asking a research question about the codebase, or rebuilding context after a
+  session rotation, always through the project runtime bin/harness graft ask,
+  grep, callers or skeleton. Not for editing code, running gates, or answering
+  questions about other repositories.
 ---
 
 # graft

@@ -1,10 +1,11 @@
 ---
 name: wp-abilities-verify
 description: >-
-  Verify Abilities API registrations: enumerate them, run the adversarial
-  annotation check (a readonly ability that writes is a FAIL, not a warning),
-  classify permission gates, and lint schemas. Use before an ability lands or
-  as a health check on ones already shipped.
+  Does verify Abilities API registrations: enumerate them, run the adversarial
+  annotation check where a readonly ability that writes is a FAIL, classify
+  permission gates, lint schemas. Use before an ability lands or as a health
+  check on shipped ones. Not for registering (wp-abilities-api) or designing
+  abilities (wp-ability-development).
 ---
 
 # Abilities verify

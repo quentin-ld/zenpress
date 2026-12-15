@@ -1,8 +1,11 @@
 ---
 name: humanizer
 description: >-
-  Remove AI tells from English prose — a README, a comment, a user-facing string,
-  a review. French is `humaniseur-fr`.
+  Does read an English draft, spot the machine-written tells in it, and remove
+  them without removing the meaning. Use on any English prose an agent produced:
+  README, comment, user-facing string, review note. Not for writing from scratch
+  (writing), French text (humaniseur-fr), or translating between languages
+  (translation).
 ---
 
 # Humanizer

@@ -1,8 +1,11 @@
 ---
 name: reviewer
 description: >-
-  Integration review of stable code: a review note and a fix list, no
-  implementation. Use before shipping.
+  Does review stable, finished code before shipping and produce a review note
+  plus a fix list without implementing anything. Use when a task file is
+  complete and its diff needs an integration review, with audit-tier review for
+  flagged as high-risk surfaces touching rest, sql, auth, export or multisite. Not for
+  implementing fixes, hostile QA audits (qa), or security audits (security).
 ---
 
 # Reviewer

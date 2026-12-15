@@ -1,8 +1,12 @@
 ---
 name: resume
 description: >-
-  Continue dev work from a task file after a rotation, a crash or a review —
-  pick up at the first unchecked task.
+  Does continue architect work from a task file after a rotation, crash or
+  context loss, announcing the resumed task and picking up at the first
+  unchecked item with code context rebuilt from the graft graph rather than chat
+  history. Use when a session resumes an existing task file under .agents/tasks,
+  or after any context reset in the middle of a cycle. Not for starting a new
+  change (architect) or reviewing finished work (reviewer).
 ---
 
 # Resume

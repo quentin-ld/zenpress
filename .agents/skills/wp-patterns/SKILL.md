@@ -1,10 +1,11 @@
 ---
 name: wp-patterns
 description: >-
-  Block patterns done right: the PHP registration headers, synced versus not,
-  templateLock, dynamic content through Query Loop instead of runtime PHP, and
-  the failure modes that put a pattern file next to a recovery notice. Use when
-  writing or changing patterns/*.php.
+  Does write block patterns correctly: PHP registration headers, synced versus
+  not synced, templateLock, dynamic content through Query Loop instead of
+  runtime PHP, avoiding a pattern file next to a recovery notice. Use when
+  writing or changing patterns/*.php. Not for general block markup
+  (gutenberg-content) or theme-level work (wp-block-themes).
 ---
 
 # Block patterns

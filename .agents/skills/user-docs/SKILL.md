@@ -1,8 +1,12 @@
 ---
 name: user-docs
 description: >-
-  Write the project's user guide under docs/user/ — structure, screenshots and
-  the WordPress style guide — and run `bin/harness docs check`.
+  Does write and maintain the end-user documentation under docs/user/: index,
+  installation, getting-started, one page per task, reference, troubleshooting
+  and FAQ, in WordPress Documentation Style Guide English, checked by the docs
+  gate. Use when the plugin's or theme's user guide needs to be created or
+  updated for the people who use the product. Not for developer docs such as
+  AGENTS.md or workflow.md, or for documents an agent reads.
 ---
 
 # User documentation

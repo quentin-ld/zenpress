@@ -1,8 +1,11 @@
 ---
 name: documentation
 description: >-
-  Write a document an agent consumes — a skill, an AGENTS.md, a README, a
-  docblock, or any file reached by a pointer.
+  Does write any document an agent consumes: a skill SKILL.md, an AGENTS.md, a
+  docblock, a README line, or a file reached by a context pointer. Use when
+  creating or editing agent-facing documentation with sharp triggers, context
+  pointers instead of bulk loading, and a completion criterion on every step.
+  Not for prose a human reads (writing) or end-user guides (user-docs).
 ---
 
 # Documentation

@@ -1,8 +1,11 @@
 ---
 name: test-author
 description: >-
-  Write a test that can fail. Use when adding a test, creating a suite, raising
-  coverage, or claiming behavior is covered.
+  Does write tests that can fail: every test names the source change that would
+  make it fail, stubs mirror core behavior, and structural anti-patterns are
+  refused. Use when adding a test, creating a suite, raising coverage, or
+  claiming behavior is covered. Not for judging surviving mutants
+  (mutation-testing) or reviewing code (reviewer).
 ---
 
 # Writing a test that can fail

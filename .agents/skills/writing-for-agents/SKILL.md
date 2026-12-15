@@ -1,10 +1,11 @@
 ---
 name: writing-for-agents
 description: >-
-  Write a document an agent consumes — a skill, an AGENTS.md, any file reached
-  by a pointer — with sharp triggers, each piece on the right rung of the
-  information hierarchy, and a completion criterion on every step. Use when
-  creating or editing a skill, an AGENTS.md or any doc an agent loads.
+  Does write a document an agent consumes with sharp triggers, the right
+  information hierarchy, progressive disclosure, context pointers and a
+  completion criterion on every step. Use when creating or editing a skill, an
+  AGENTS.md or any document an agent loads. Not for human-read prose (writing)
+  or end-user guides (user-docs).
 ---
 # Writing for agents
 

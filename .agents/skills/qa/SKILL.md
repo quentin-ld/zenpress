@@ -1,8 +1,12 @@
 ---
 name: qa
 description: >-
-  Hostile, WordPress-specialized QA audit: severity-ranked findings, never a
-  fix. Use for an adversarial audit.
+  Does run a hostile, adversarial QA audit of a feature, diff or workflow and
+  report severity-ranked findings without fixing them. Use when something is
+  about to ship and needs an offensive review: unhandled states, edge cases,
+  missing error feedback, side effects on other plugins, capability leaks,
+  uninstall residue, cron pollution. Not for security audits (security),
+  integration review of stable code (reviewer), or writing the fix yourself.
 ---
 
 # QA — Offensive / Hostile Auditor

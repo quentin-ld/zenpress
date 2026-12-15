@@ -1,8 +1,12 @@
 ---
 name: writing
 description: >-
-  Write anything a person reads — a README, a changelog, a commit message, a
-  docblock. Carries the WordPress Style Guide.
+  Does write any prose a person reads: README, changelog, commit message,
+  docblock, user-facing string, error message, release note, in US English,
+  conclusion first, no preamble, following the WordPress Documentation Style
+  Guide. Use whenever a human reads the output, from UI copy to documentation.
+  Not for agent-consumed documents such as skills or AGENTS.md, and not for
+  code.
 ---
 
 # Writing

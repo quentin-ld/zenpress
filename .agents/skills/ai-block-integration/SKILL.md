@@ -1,10 +1,13 @@
 ---
 name: ai-block-integration
 description: >-
-  Get AI-written content into WordPress without a repair notice: convert instead of
-  pasting, edit block by block through a path that can be reverted, and prove the
-  result with the project's own gates. Use whenever a model writes blocks, a
-  pattern, or a page.
+  Does get AI-written content into WordPress blocks without an Attempt Block
+  Recovery notice: convert markdown or HTML into blocks instead of pasting into
+  post_content, edit block by block behind a content hash so hours of edits stay
+  revertible, and prove the result with the project's structural, round-trip and
+  hook gates. Use when a model is about to write a page, post, pattern or block
+  markup, or when generated content must open cleanly in the block editor. Not
+  for hand-written markup or non-WordPress output.
 ---
 
 # AI block integration

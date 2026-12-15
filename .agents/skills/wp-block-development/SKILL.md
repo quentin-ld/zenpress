@@ -1,9 +1,12 @@
 ---
 name: wp-block-development
 description: >-
-  Build or change a Gutenberg block in a plugin: block.json metadata, apiVersion 3,
-  attributes and serialization, dynamic rendering, deprecations. Use when a block
-  exists and the change is to its code, not to a page that uses it.
+  Does build or change a Gutenberg block in a plugin: block.json metadata,
+  apiVersion, attributes as the public API, save() serialization, deprecations,
+  dynamic rendering. Use when a block exists and the change is to its code, not
+  to a page that uses it. Not for markup inside content (gutenberg-content),
+  theme files (wp-block-themes), or AI content integration
+  (ai-block-integration).
 ---
 
 # Block development

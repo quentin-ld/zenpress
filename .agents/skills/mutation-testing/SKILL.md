@@ -1,10 +1,11 @@
 ---
 name: mutation-testing
 description: >-
-  Run mutation testing on a change and judge what survives: which mutants the
-  suite failed to kill, and whether each survivor is a missing test or a real
-  bug. Use when a green suite still needs proving it can fail, on a red MSI
-  gate, or before a coverage number is trusted.
+  Does run mutation testing on a change and judge every surviving mutant as a
+  missing test or a real bug, moving the MSI or explaining the run. Use when a
+  green suite still needs proving it can fail, on a red MSI gate, or before a
+  coverage number is trusted, with Infection on PHP. Not for writing the tests
+  (test-author) or linting.
 ---
 
 # Mutation testing
