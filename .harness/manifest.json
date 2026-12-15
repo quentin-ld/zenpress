@@ -1,5 +1,5 @@
 {
-  "commit": "2ab5813",
+  "commit": "43dbd38",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -19,7 +19,7 @@
     },
     ".agents/skills/documentation/SKILL.md": {
       "class": "owned",
-      "sha256": "b0d07ab0625e49b504bac223e80a35d4e33ab0a8ec2d33e3323244d673bac850"
+      "sha256": "12f2c82256a4af4f82a809835368f43aacbcc592ffbcb8410233505e4fb58d07"
     },
     ".agents/skills/graft/SKILL.md": {
       "class": "owned",
@@ -75,7 +75,7 @@
     },
     ".agents/skills/translation/SKILL.md": {
       "class": "owned",
-      "sha256": "98aa2ebbab6a316c489eb9454cef62a80c8af51a27f7477bdc7db3c10c1977f1"
+      "sha256": "a5156a7555435111fd4399c7a865a79c4c99fdcd4c84f4262964875d25947c3f"
     },
     ".agents/skills/updater/SKILL.md": {
       "class": "owned",
@@ -111,7 +111,7 @@
     },
     ".agents/skills/writing-for-agents/SKILL.md": {
       "class": "owned",
-      "sha256": "3a7975bd87bdcb72bcf5e6f3d17cc3dd63c6c6b9fd5fb9c5923b98a8107db7b4"
+      "sha256": "928d3c7b5aaf68981d31d02c8ef4f54c4acb6a2369ab96522240e311e21f1712"
     },
     ".agents/skills/writing/SKILL.md": {
       "class": "owned",
