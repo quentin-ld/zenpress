@@ -77,8 +77,8 @@ wrong in every language.
 
 ---
 
-**Why this skill is written rather than distilled.** The `french-writing` skills
+**Why this skill is written directly.** The `french-writing` skills
 on skills.sh are below the install bar this fleet uses for third-party sources
 (five installs, one install), and none of them knows this domain's vocabulary.
 The rules above are English-to-French for software, which is narrow enough to
-state directly. See `.agents/docs/DISTILLATION.md`.
+state directly.

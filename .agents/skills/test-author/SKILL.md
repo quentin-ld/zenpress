@@ -30,7 +30,7 @@ watched it fail. A test you have not seen fail is a test you have not written.
 
 **A test that stubs the thing it is testing asserts the stub.**
 
-`zenpress_sanitize_snippets_option()` is mostly `sanitize_file_name()`'s
+The plugin's `*_sanitize_*` option callback is mostly `sanitize_file_name()`'s
 behavior: a stub standing in for WordPress would have had to re-implement it,
 and the test would then have been checking the stub. A path-traversal case would
 have passed against the stub and against WordPress, or failed against both, for
@@ -48,7 +48,7 @@ is often measuring the stubs.
 
 **A stub has to mirror core for the input shapes the code guards against.** A
 stub is a claim about what WordPress does, and it is only as good as the inputs
-it was given. `updatronix-pro`'s unit bootstrap stubbed `wp_parse_args( $args,
+it was given. a plugin's unit bootstrap stubbed `wp_parse_args( $args,
 $defaults )` so that anything that was not an array came back as `$defaults` —
 one line, and sensible-looking. WordPress does not do that: for a non-array,
 non-object argument it runs `parse_str()` over the string and merges what falls
@@ -120,7 +120,7 @@ concluding that a survivor is your test's fault.
 
 ## Step five, worked
 
-Four mutations applied by hand to `zenpress`, one at a time, against ten new
+Four mutations applied by hand to a plugin, one at a time, against ten new
 tests. Two were killed, two survived, and the survivors were the interesting
 part:
 
@@ -220,7 +220,7 @@ above is what `bin/harness counterfactual` reads on the line. `bin/harness
 mutation` is Infection, its mutator set and its granularity are different, and
 what it reads is `@infection-ignore-all` — statement-granular, which is the
 granularity Infection works at. A line classified for one is **not** classified
-for the other, and a sweep runs both. Measured on `updatronix`: the first push of
+for the other, and a sweep runs both. Measured on one plugin: the first push of
 a swept file had `mutation` at 69 % covered MSI against a 70 % floor — 36
 mutants, 25 killed, 11 escaped — and every escaped mutant was a `TrueValue`,
 `CastString`, `Coalesce` or `Foreach_` twin on a line the counterfactual had just
@@ -247,7 +247,7 @@ setup into a green run. The scanner rejects it; do not work around the scanner.
 Order matters, and the bootstrap comes first:
 
 1. **Check the scaffolding actually works before writing tests.**
-   `zenpress`'s `phpunit.xml.dist` pointed at a `tests/Unit` directory that did
+   The plugin's `phpunit.xml.dist` pointed at a `tests/Unit` directory that did
    not exist and its bootstrap loaded three files without stubbing the WordPress
    functions they call. Nothing could have run. `bin/harness test` now refuses a
    suite with no `*Test.php` file, because PHPUnit 9 exits 0 on an empty one.

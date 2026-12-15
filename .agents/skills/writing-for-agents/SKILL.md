@@ -5,10 +5,6 @@ description: >-
   by a pointer — with sharp triggers, each piece on the right rung of the
   information hierarchy, and a completion criterion on every step. Use when
   creating or editing a skill, an AGENTS.md or any doc an agent loads.
-source: >-
-  distilled from mattpocock/skills/writing-for-agents (https://raw.githubusercontent.com/mattpocock/skills/main/skills/productivity/writing-for-agents/SKILL.md)
-  sha256 551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a
-  fetched 2026-09-25T17:00:11Z
 ---
 # Writing for agents
 
@@ -139,41 +135,3 @@ The skill was followed correctly when:
 - every step ends on a completion criterion the agent can check;
 - reference sits behind a pointer exactly when only some branches reach it;
 - no line survives that the model already obeys by default.
-
-## What this skill kept from upstream
-
-Distilled from `mattpocock/skills/writing-for-agents`.
-
-- **Context pointers and their wording.** The pointer, not the target, decides
-  whether the material is reached; a weakly worded must-have is a variance bug.
-- **The two loads.** Context load is spent every turn; cognitive load is the
-  human's index. Both are budgets, and the split is the decision.
-- **The information hierarchy and progressive disclosure.** Where each piece
-  sits decides what every run carries.
-- **Completion criteria on every step**, with clarity and demand as the two
-  levers against premature completion.
-- **Leading words and the negation failure mode.** Priors beat coined words;
-  prompt the positive.
-- **Pruning: single source of truth, caches, relevance, no-ops, sediment.**
-
-## What was dropped, and why
-
-- **`SKILL-MECHANICS.md` routing tables and the invocation-choice machinery.**
-  This fleet has one orchestrator and no per-skill invocation flags; the
-  description-as-trigger carries the routing.
-- **The "when to split" taxonomy as prose.** Split by sequence or by invocation
-  only when the cut earns one of the two loads; the ladder already says when.
-- **Worked examples aimed at product docs.** The fleet's documents are
-  operational (skills, AGENTS.md), and the `documentation` skill carries the
-  WordPress-specific halves.
-
-## What upstream was missing
-
-- **House homes for the documents a skill produces.** This fleet records them
-  in `.agents/docs/DISTILLATION.md` and the project's own notes, not upstream.
-- **The fleet split between agent-facing and human-facing prose.** `writing`
-  owns user-facing prose and the WordPress Documentation Style Guide;
-  this skill owns what an agent reads.
-- **Docblock truth.** The fleet's most common documentation defect is a
-  docblock that disagrees with the code — WPCS checks shape, nothing checks
-  truth. Upstream never met a WordPress codebase.

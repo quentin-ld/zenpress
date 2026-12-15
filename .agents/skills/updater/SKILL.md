@@ -13,7 +13,7 @@ and a release archive that the checker can actually see. What it costs: one
 credential per site, and a release workflow that has to be right in three places
 at once.
 
-**Proven on a theme** (`holdmywp-theme`, 2026-10). The **plugin** branch is the
+**Proven on a theme** (2026-10). The **plugin** branch is the
 same mechanism with two substitutions, marked `PLUGIN:` below; it has been
 reasoned rather than walked, so check it first when you use it. Everything else
 here happened.
@@ -23,8 +23,8 @@ here happened.
 | fact | how to get it | what it decides |
 |---|---|---|
 | Is the repository private? | `curl -s -o /dev/null -w '%{http_code}' https://api.github.com/repos/<owner>/<repo>` — `404` means private *or* renamed; confirm which | A **public** repository needs no credential at all: drop all of §3's token chain and register the checker unconditionally |
-| Does it publish to WordPress.org? | a `.wordpress-org/` directory in the project root | `.org` ships its own updates. A GitHub checker on top of one means deciding which wins, so **do not add one without the owner saying so** (`zenpress` and `updatronix` are in this position) |
-| What directory is it **deployed** as? | the site's `wp-content/{themes,plugins}/` — not the checkout's name | This is §2, and it is the step that fails silently. `holdmywp-theme` deploys as `holdmywp` |
+| Does it publish to WordPress.org? | a `.wordpress-org/` directory in the project root | `.org` ships its own updates. A GitHub checker on top of one means deciding which wins, so **do not add one without the owner saying so** (a plugin can be in this position) |
+| What directory is it **deployed** as? | the site's `wp-content/{themes,plugins}/` — not the checkout's name | This is §2, and it is the step that fails silently. a theme can deploy under a different directory name |
 
 Also: one **fine-grained, read-only token per project**, scoped to that project's
 repository (`Contents: Read`, `Metadata: Read`). Never a token shared across
@@ -46,7 +46,7 @@ the fleet changes, because nothing else requires a package.
 **If a hand copy exists** (`inc/plugin-update-checker/`, `lib/`, anywhere):
 
 - Do not assume Composer gives you what the copy has. A copy is often a
-  *cosmetically modified* tag — `holdmywp-theme`'s was the v5.7 tag run through
+  *cosmetically modified* tag — a project's was the v5.7 tag run through
   `php-cs-fixer`, and `composer.json` alone cannot tell you that. Normalize both
   sides before deleting anything: strip comments and whitespace, map
   `array(…)`/`[…]` to one form, and compare. Then check the other direction —
@@ -99,7 +99,7 @@ if ( is_readable( $autoloader ) ) {
 ```
 
 **The credential** — the constant is named after the project's prefix
-(`hmwp_` → `HMWP_GITHUB_TOKEN`; `updatronix_pro_` → `UPDATRONIX_PRO_GITHUB_TOKEN`).
+(`<prefix>_` → `<PREFIX>_GITHUB_TOKEN`).
 The architect skill's rule applies: confirm the prefix with the owner rather than
 trusting the text-domain derivation.
 
@@ -137,8 +137,7 @@ Four things about that block, each learned the hard way:
 
 - **`PLUGIN:`** a plugin passes the *plugin file*, not `style.css`: PUC reads the
   plugin headers from it. `bin/harness env` does not print it; it is the
-  project's own entry file, `<slug>.php` in the project root, e.g.
-  `updatronix-pro.php`.
+  project's own entry file, `<slug>.php` in the project root.
 - **Type the values instead of suppressing the findings.** `buildUpdateChecker()`
   returns a three-way union and only one member declares `setAuthentication()` and
   `getVcsApi()`, so PHPStan reports both; and `getVcsApi()` is annotated as
@@ -240,7 +239,7 @@ attach it under the name from §2.
 - [ ] §0 answered: private or public; `.wordpress-org/` or not; deployed directory name
 - [ ] one fine-grained read-only token created, scoped to this repository
 - [ ] `bin/harness composer require yahnis-elsts/plugin-update-checker:^5.7`
-- [ ] any hand copy deleted, its `.distignore` line removed, its provenance checked
+- [ ] any hand copy deleted, its `.distignore` line removed
 - [ ] `.harness/archive` written if the deployed name is not the checkout name
 - [ ] the wiring file written: guarded autoloader, token chain, empty-token signal, `enableReleaseAssets`
 - [ ] the code's asset pattern, the workflow's `files:`, and the archive name agree

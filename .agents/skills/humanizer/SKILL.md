@@ -3,10 +3,6 @@ name: humanizer
 description: >-
   Remove AI tells from English prose — a README, a comment, a user-facing string,
   a review. French is `humaniseur-fr`.
-source: >-
-  distilled from blader/humanizer/humanizer (https://raw.githubusercontent.com/blader/humanizer/main/SKILL.md)
-  sha256 e8269e236bed06ed0fe4824c274112e54950b0cb46b0bafe5e1576ef7c9f93d5
-  fetched 2026-09-27, no scan findings.
 ---
 
 # Humanizer
@@ -271,62 +267,3 @@ The skill was followed correctly when:
   items unless the content has three parts;
 - the rewrite did not replace a triple with clipped fragments;
 - where the owner gave a sample, its voice survives.
-
-## What this skill kept from upstream
-
-Upstream is 25 numbered patterns from Wikipedia's *Signs of AI writing*. Kept:
-
-- **The two rules above.** "Every sentence must add something" and "a tell counts
-  by how rarely a careful writer makes it on purpose" are upstream's own frame,
-  and they are what make the list a judgement aid rather than a checklist.
-- **The five groups.** Staging, rhythm, inflation, formatting, leftovers — the
-  root cause is stated once per group instead of once per pattern, which is what
-  makes the list memorable.
-- **The strongest patterns, in upstream's order.** Not-X-but-Y leads because it
-  is the most frequent tell in model prose, and the order is the priority.
-- **Never invent a fact.** Upstream spends a paragraph on it. It is the rule that
-  separates rewriting from hallucinating.
-- **The sample overrides the patterns.** A voice the owner supplied beats a rule
-  derived from an average.
-- **The three output modes**, and the file mode's "change prose only, leave code
-  and link targets alone".
-
-The tricolon entry also sharpens Wikipedia's Rule of three with
-`conorbronsdon/avoid-ai-writing` (MIT) and Simon Willison's LLM cliché
-highlighter, which named the colon-into-a-triple and the staccato counter-risk.
-
-## What was dropped, and why
-
-- **The before/after pairs.** Upstream carries 25 of them, mostly American
-  geography and politics. Two would have been illustration; twenty-five is a
-  copy, and none of them is this fleet's subject matter.
-- **Pattern 10, "hyphenated pairs everywhere".** It flags `cross-functional`,
-  `data-driven`, `end-to-end` in every position, which is a house style of prose
-  edited in a word processor rather than a tell in Markdown an agent writes. The
-  one real rule in it, hyphen before a noun but not after, lives in the style
-  guide.
-- **The "how to work" prose walkthrough.** Four paragraphs became four numbered
-  steps.
-- **The upstream sourcing note in full.** The provenance is in the frontmatter
-  and in `.agents/docs/DISTILLATION.md`.
-- **The detector catalogues.** The 49-trope directory and the highlighter are
-  finding aids, not prose rules. A regex cannot tell three real items from a
-  rhythm quota, so the skill keeps the shapes and the judgment, not the
-  detectors.
-
-## What upstream was missing
-
-- **The house register.** US English, conclusion first, WordPress Documentation
-  Style Guide — and the consequence that the output order is the final version
-  first, not the draft first as upstream returns it.
-- **The boundary with `documentation`.** A docblock that contradicts the code is
-  this fleet's most common defect; upstream has never seen a WordPress codebase
-  and does not separate that bug from a style tell.
-- **i18n strings.** Rewording an English source string invalidates every
-  translation of it, and no upstream prose skill knows a translation catalog
-  exists.
-- **Generated files.** Half the prose an agent is tempted to "humanize" in this
-  fleet is generated, and editing it by hand is work the next sync deletes.
-- **The French half.** Upstream is English-only. French has its own lexicon,
-  typography and failure modes, which is why `humaniseur-fr` is a separate skill
-  rather than a section of this one.

@@ -3,10 +3,6 @@ name: humaniseur-fr
 description: >-
   Remove AI tells from French prose without lowering its register — a reply, a
   `.po` target, a French post.
-source: >-
-  distilled from samber/cc-skills/humaniseur-fr (https://raw.githubusercontent.com/samber/cc-skills/main/skills/humaniseur-fr/SKILL.md)
-  sha256 80ffd1cdca7bf6323b236d7f2618fcf1d8443970a99fe6910050a50463ea45c3
-  fetched 2026-09-27, no scan findings.
 ---
 
 # Humaniseur FR
@@ -346,61 +342,3 @@ The skill was followed correctly when:
   cannot, and no colon opens onto three items without three real parts;
 - the rewrite did not turn a triple into staccato fragments;
 - the result came out in one pass.
-
-## What this skill kept from upstream
-
-- **Register first, and never lowered.** Upstream's strongest rule, and the one
-  almost every other humanizer breaks by turning prose casual.
-- **The three-signal rule and the 80% rule.** Density and co-occurrence decide,
-  never a single occurrence — which is what stops the skill producing sterile
-  prose.
-- **One pass only**, with the reason: a second pass erases the voice the first
-  created.
-- **The pattern taxonomy**, compacted from 38 entries, with the French triggers
-  kept verbatim because the triggers *are* the tool.
-- **Part 4, soul.** Upstream is unusual in saying that removing tells is only
-  half the job, and in naming the behavioral signals no style fix reaches.
-- **The typography details**: zero-width characters out, non-breaking spaces in.
-- **The measured French figures** — `également` at four times human rate, the
-  sentence-length distribution, the tense and pronoun profile — because they are
-  the only quantified evidence in the source.
-- **The tricolon density rule, adapted.** The French entry keeps the
-  three-signal and register rules; it treats the English "one per text" quota as
-  a default, not a fixed ceiling.
-
-## What was dropped, and why
-
-- **The French prose itself.** Upstream is written in French; everything written
-  to this repository is US English, so the reasoning is in English and only the
-  terms, triggers and examples stay French. `translation` is written the same
-  way.
-- **The English "one tricolon per text" quota as a fixed rule.** French has a
-  heavier rhetorical tradition and different sentence lengths; the 80 % rule and
-  the register decide, so one legitimate triple in *soutenu* stays.
-- **The full worked example.** A thirteen-line *avant* and three versions of it,
-  about AI coding assistants, then a summary of the twelve patterns removed. The
-  patterns are stated in the list; the example was illustration and long.
-- **The per-region slang and abbreviation palettes in full.** France, Belgium,
-  Quebec, Suisse romande — about forty items across four lists. Kept as a rule
-  with a handful of examples, because a palette is only usable when it matches
-  the author's real French, and a wrong regionalism is worse than none.
-- **The narrative-fiction register** (pattern 29: *lyrisme de pacotille*). This
-  fleet writes documents, translations and replies, not French fiction.
-- **`allowed-tools`, `license`, `compatibility`, `metadata`, the OpenClaw block
-  and the freshness warning.** Upstream's harness fields, meaningless to
-  the orchestrator; the freshness point survives in the weakened-tell notes.
-- **The six measured percentages for `devoir` / `continuer` / `tenir` /
-  `ensemble`.** Six figures for one tendency, kept as the tendency.
-
-## What upstream was missing
-
-- **The house homes for French.** A `.po` target and a reply to the owner, and
-  the `translation` skill's rule that French anywhere else is drift.
-- **The i18n rule.** Rewording an English source string invalidates every
-  translation of it, and no upstream prose skill knows a catalog exists.
-- **WordPress vocabulary.** `article`, `page`, `extension`, `tableau de bord` —
-  terms WordPress already translates, so translating them again produces a page
-  where one concept has two names.
-- **The output order.** Upstream returns draft, tells, final, summary. House
-  order is conclusion first: the final version, then the tells that remain, then
-  what was removed.

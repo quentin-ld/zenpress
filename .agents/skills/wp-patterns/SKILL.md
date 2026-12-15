@@ -5,14 +5,6 @@ description: >-
   templateLock, dynamic content through Query Loop instead of runtime PHP, and
   the failure modes that put a pattern file next to a recovery notice. Use when
   writing or changing patterns/*.php.
-source: >-
-  distilled from WordPress/agent-skills/wp-patterns
-  upstream license: GPL-2.0-or-later (see the LICENSE file in the source repository)
-  (https://raw.githubusercontent.com/WordPress/agent-skills/trunk/skills/wp-patterns/SKILL.md)
-  sha256 6874ebbb86b489230997e44647f9d767c6398640647fc50fcd70b6d5c57c45a8
-  fetched 2026-12-12, no scan findings; the upstream's Playground bring-up is
-  this fleet's DDEV, the gates are the project's own, and the rules below are
-  what survives contact with this fleet.
 ---
 
 # Block patterns
@@ -74,8 +66,7 @@ ships `wp:navigation-link` blocks written from the mockup — hardcoded
 Chrome belongs to the files the gates see; a menu post is state a fresh
 checkout cannot prove. In the editor the links stay blocks — editable,
 detachable, or replaced by assigning a menu. A legacy site inverts the
-row: its menu is the database's, and the part references it (peashup's
-case, sync term `file + overrides`). Greenfield is the other row of the
+row: its menu is the database's, and the part references it (the site's case, sync term `file + overrides`). Greenfield is the other row of the
 same table, not a different method.
 
 ## The markup is static, the data is blocks

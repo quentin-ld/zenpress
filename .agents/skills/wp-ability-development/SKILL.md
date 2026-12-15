@@ -5,14 +5,6 @@ description: >-
   schemas, one predictable success shape, honest annotations, and permissions
   enforced during execution. Use when deciding what an ability accepts, returns,
   or does — including the ones a site registers for its agents.
-source: >-
-  distilled from WordPress/agent-skills/wp-ability-development
-  upstream license: GPL-2.0-or-later (see the LICENSE file in the source repository)
-  (https://raw.githubusercontent.com/WordPress/agent-skills/trunk/skills/wp-ability-development/SKILL.md)
-  sha256 035e69633879f963b87f2ad57b61677fb2b6d274415d30b945fb4d5e841dfe55
-  fetched 2026-12-12, no scan findings; the upstream's own pointers to
-  wp-abilities-api carry the registration half, and the rules below are what
-  survives contact with this fleet.
 ---
 
 # Ability development

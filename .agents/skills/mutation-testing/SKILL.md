@@ -5,10 +5,6 @@ description: >-
   suite failed to kill, and whether each survivor is a missing test or a real
   bug. Use when a green suite still needs proving it can fail, on a red MSI
   gate, or before a coverage number is trusted.
-source: >-
-  distilled from trailofbits/skills/mutation-testing (https://raw.githubusercontent.com/trailofbits/skills/main/plugins/mutation-testing/skills/mutation-testing/SKILL.md)
-  sha256 20e6ee2b6cec91bad7572dea966b5fce1e50f9ef8d4bf2e4ba69ac9b679792ff
-  fetched 2026-09-24T13:55:11Z
 ---
 
 # Mutation testing
@@ -79,7 +75,7 @@ fixes. The `graft` skill is the full command table.
 suite**: 100% of the lines run, and a fifth of the logic could be inverted
 without a single failure.
 
-That is not hypothetical. `Updatronix_Security` measured exactly those numbers,
+That is not hypothetical. the plugin's security class measured exactly those numbers,
 and nine of its twenty survivors were `LogicalAnd` variants: the tests assert
 what the method returns, and never exercise the case where one branch of the
 condition is false.
@@ -137,46 +133,6 @@ If the current threshold genuinely cannot be met yet, the honest move is to
 record the measured number and raise the threshold as the suite improves — in a
 commit that says so. A number in a file with no explanation is the next
 person's guess.
-
-## What this skill kept from upstream
-
-Distilled from `trailofbits/skills/mutation-testing`, which targets the `mewt`
-and `muton` tools rather than PHP.
-
-- **Equivalent mutants are a category, not a failure.** Upstream devotes a
-  reference to cataloguing them; that distinction is the single most useful idea
-  in the source and it transfers unchanged.
-- **Group survivors before analysing them.** Twenty findings are usually a
-  handful of causes.
-- **Severity determines effort.** Not every survivor deserves a new test.
-- **Survivors are a bug-hunting tool, not only a test-quality metric.** The
-  third category above comes from there.
-
-## What was dropped, and why
-
-- **Every `mewt`/`muton` command, flag and config file.** Wrong toolchain: this
-  fleet uses Infection with PHPUnit. Keeping them would have produced a skill
-  that reads well and misleads.
-- **Blockchain and Solidity references.** No target here.
-- **The foreign-tool input formats** (`slither-mutate`, `mull`,
-  `dextool-mutate`). Infection writes its own JSON.
-- **The report template.** A formal analysis document does not fit a gate that
-  runs on every push.
-
-## What upstream was missing
-
-- **The `antipatterns` first pass.** Structural bans are instant and remove the
-  cheapest categories before the expensive run.
-- **`--git-diff-lines` and the budget it protects.** Upstream assumes you run a
-  campaign; here it runs inside a pre-push hook.
-- **`--initial-tests-php-options`.** Infection spawns PHPUnit as a plain `php`,
-  so a coverage driver loaded only in Infection's own invocation does not reach
-  the child. That failure reads as "no code coverage generator has been
-  detected", which is misleading. `bin/harness mutation` passes the flags
-  through; a hand-rolled invocation must too.
-- **The classification-is-mandatory rule.** Upstream assumes an analyst who
-  will label things. An agent needs to be told, because "all twenty are
-  equivalent" is a very easy sentence to write.
 
 ## Verification
 

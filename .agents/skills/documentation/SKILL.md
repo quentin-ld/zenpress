@@ -10,9 +10,6 @@ description: >-
 Reference for writing any document an agent reads: a skill, an `AGENTS.md`, a
 docblock, a line in a README. The packaging differs; the levers do not.
 
-Distilled from `mattpocock/skills/writing-for-agents` — see
-`.agents/docs/DISTILLATION.md` for what was kept, dropped, and added.
-
 ## Context pointers
 
 A **context pointer** is a reference held in the agent's context that names

@@ -4,13 +4,6 @@ description: >-
   Write block markup that opens cleanly: the serialization grammar, the rules that
   cause "Attempt Block Recovery", and the per-block traps. Use whenever block
   markup is typed by hand or by a model, in a pattern, a template or a page.
-source: >-
-  distilled from ross-mulcahy/gutenberg-block-authoring-skill/gutenberg-content
-  upstream license: MIT (see the LICENSE file in the source repository)
-  (https://raw.githubusercontent.com/ross-mulcahy/gutenberg-block-authoring-skill/main/gutenberg-content/SKILL.md)
-  sha256 dc615ca9885074744d37e453b99035a2b73cc37e978dfa0df4ec65d1af1df04c
-  fetched 2026-12-11, no scan failures; the upstream block reference (115 KB) is
-  not vendored, the rules below are what survives contact with this fleet.
 ---
 
 # Block content

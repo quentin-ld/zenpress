@@ -5,14 +5,6 @@ description: >-
   annotation check (a readonly ability that writes is a FAIL, not a warning),
   classify permission gates, and lint schemas. Use before an ability lands or
   as a health check on ones already shipped.
-source: >-
-  distilled from WordPress/agent-skills/wp-abilities-verify
-  upstream license: GPL-2.0-or-later (see the LICENSE file in the source repository)
-  (https://raw.githubusercontent.com/WordPress/agent-skills/trunk/skills/wp-abilities-verify/SKILL.md)
-  sha256 0e5cb813998ea879bf7cde7f7d9e0163ee949062c7234a8aac52477569925cb6
-  fetched 2026-12-12, no scan findings; the upstream carries an audit-doc
-  cross-check (wp-abilities-audit) this fleet has no producer for yet, and
-  the rules below are what survives contact with this fleet.
 ---
 
 # Abilities verify
