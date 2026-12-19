@@ -815,6 +815,9 @@ _cart_seed_session() {
 		return 1
 	fi
 	_CART_SESSION="$cookie"
+	# The origin that minted the session: the capture tools carry the
+	# cookie to that origin only, never to whatever a page list names.
+	_CART_ORIGIN="$(sed -n 's/^cart-seed: site-origin //p' <<<"$seed_out")"
 	return 0
 }
 
@@ -837,6 +840,7 @@ _cart_seed_session() {
 cmd_visual() {
 	step "Visual diff (1440x900, 390x844)"
 	_CART_SESSION=""
+	_CART_ORIGIN=""
 	if _cart_seed_session; then
 		info "cart fixture seeded -- captures carry its customer's session"
 	else
@@ -855,6 +859,11 @@ cmd_visual() {
 	# browser tool carries it as env.
 	HARNESS_WP_AUTH_COOKIE="$_CART_SESSION"
 	export HARNESS_WP_AUTH_COOKIE
+	# The minting origin rides with the session, set unconditionally so a
+	# stale outer value never survives a failed seed: visual-check.mjs
+	# presents the cookie to that origin only.
+	HARNESS_WP_SITE_ORIGIN="$_CART_ORIGIN"
+	export HARNESS_WP_SITE_ORIGIN
 	_host_exec "$node_bin" bin/visual-check.mjs "$@"
 }
 
@@ -872,15 +881,26 @@ cmd_visual() {
 cmd_perf() {
 	step "Rendered page weight (report)"
 	_CART_SESSION=""
+	_CART_ORIGIN=""
 	if _cart_seed_session; then
 		info "cart fixture seeded -- the weight report fetches as its customer"
 	else
 		info "cart fixture not seeded (the report above says why, when there is one) -- fetches run as a guest"
 	fi
-	if [[ -n "$_CART_SESSION" ]]; then
-		run php bin/check-page-weight.php --session-cookie="$_CART_SESSION" "$@"
-		return 0
-	fi
+	# The capture session crosses as a defined-and-exported env var, the same
+	# transport as cmd_visual: /proc/<pid>/environ is owner-only where ps
+	# reads every argv entry. check-page-weight.php falls back to
+	# HARNESS_WP_AUTH_COOKIE when no --session-cookie argument is given.
+	# perf re-enters the container before it runs, so the export reaches the
+	# PHP process directly on every backend; set unconditionally so a stale
+	# outer value never survives a failed seed.
+	HARNESS_WP_AUTH_COOKIE="$_CART_SESSION"
+	export HARNESS_WP_AUTH_COOKIE
+	# The minting origin rides with the session, set unconditionally so a
+	# stale outer value never survives a failed seed: check-page-weight.php
+	# presents an env-carried cookie to that origin only.
+	HARNESS_WP_SITE_ORIGIN="$_CART_ORIGIN"
+	export HARNESS_WP_SITE_ORIGIN
 	run php bin/check-page-weight.php "$@"
 }
 
@@ -1280,6 +1300,10 @@ _prune_before_themecheck() {
 		[[ "$name" == ".git" ]] && continue
 		[[ -e "$PROJECT_ROOT/$name" ]] || continue
 		_zp_stash
+		# A candidate may be nested (`assets/src`): `mv` will not create the
+		# missing parent inside the stash, and the failure is a bare "No such
+		# file or directory" with the walk never started.
+		mkdir -p "$(dirname "$_ZIP_STASH/$name")"
 		mv "$PROJECT_ROOT/$name" "$_ZIP_STASH/$name"
 		_ZIP_PRUNED+=("$name")
 	done
@@ -4467,7 +4491,9 @@ _restore_after_packaging() {
 		mv "$_ZIP_STASH/$name" "$PROJECT_ROOT/$name"
 	done
 	_ZIP_PRUNED=()
-	[[ -n "$_ZIP_STASH" ]] && rmdir "$_ZIP_STASH" 2>/dev/null || true
+	# The stash may hold empty parents created for nested candidates: clear
+	# the empty directories, never anything that still holds a pruned tree.
+	[[ -n "$_ZIP_STASH" ]] && find "$_ZIP_STASH" -depth -type d -empty -delete 2>/dev/null || true
 	_ZIP_STASH=""
 }
 
@@ -4496,6 +4522,7 @@ _prune_before_packaging() {
 	for name in "${candidates[@]}"; do
 		[[ -d "$PROJECT_ROOT/$name" ]] || continue
 		_zp_stash
+		mkdir -p "$(dirname "$_ZIP_STASH/$name")"
 		mv "$PROJECT_ROOT/$name" "$_ZIP_STASH/$name"
 		_ZIP_PRUNED+=("$name")
 	done
@@ -5374,8 +5401,8 @@ ${PROJECT_SLUG} harness ${HARNESS_VERSION} — backend: ${BACKEND:-unresolved}
   bin/harness slice <mockup> [--force]
                                the mockup, pre-cut: a correspondence table
                                (docs/design-slice.md) with one row per section
-                               and one row per effect, the `needs` column
-                               pre-filled, the `plan` column for the
+                               and one row per effect, the \`needs\` column
+                               pre-filled, the \`plan\` column for the
                                integration to fill. On demand; --force is the
                                explicit way to regenerate a filled table
   bin/harness visual [--baseline] [--fail-above=N] [urls…]

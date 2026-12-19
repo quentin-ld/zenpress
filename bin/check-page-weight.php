@@ -15,10 +15,10 @@
  * URL per line, `#` comments) -- the same project-owned page list the
  * visual gate reads. When the runtime has seeded the cart fixture, it
  * passes the session the site minted for the fixture's customer as
- * `--session-cookie=name=value`, and the report carries it on every
- * fetch -- the cart and checkout rows weigh the documents the routes
- * exist to deliver, not the empty-cart shell a sessionless request
- * answers.
+ * HARNESS_WP_AUTH_COOKIE (or `--session-cookie=name=value` on direct CLI
+ * use), and the report carries it on every fetch -- the cart and checkout
+ * rows weigh the documents the routes exist to deliver, not the
+ * empty-cart shell a sessionless request answers.
  *
  * Usage, through the project's runtime:
  *
@@ -185,17 +185,36 @@ if ( 0 === count( $pw_urls ) ) {
 // it) to a sessionless request, so a weight row taken against them measures
 // a document the template never produced. The runtime seeds the fixture
 // first and passes the session the site minted for it -- the `logged_in`
-// auth cookie `wp_generate_auth_cookie()` signs, carried here as
-// `--session-cookie=name=value`. A login form is a human's path and the
-// antispam plugins guard it, so the fixture's session is minted, not logged
-// in. An absent cookie is the plain guest report of today.
+// auth cookie `wp_generate_auth_cookie()` signs. The runtime carries it as
+// HARNESS_WP_AUTH_COOKIE: an environment variable is owner-only in
+// /proc/<pid>/environ, where an argv entry is readable by every local user
+// through ps. The `--session-cookie=name=value` argument stays for direct
+// CLI use. A login form is a human's path and the antispam plugins guard
+// it, so the fixture's session is minted, not logged in. An absent cookie
+// is the plain guest report of today.
 
-$pw_cookie = '';
+$pw_cookie          = '';
+$pw_cookie_from_env = false;
 foreach ( array_slice( $argv, 1 ) as $pw_arg ) {
 	if ( 1 === preg_match( '/^--session-cookie=(.+)$/', (string) $pw_arg, $pw_match ) ) {
 		$pw_cookie = (string) $pw_match[1];
 	}
 }
+if ( '' === $pw_cookie ) {
+	$pw_env_cookie = getenv( 'HARNESS_WP_AUTH_COOKIE' );
+	if ( is_string( $pw_env_cookie ) && '' !== $pw_env_cookie ) {
+		$pw_cookie          = $pw_env_cookie;
+		$pw_cookie_from_env = true;
+	}
+}
+// The origin that minted an env-carried session: the runtime exports it
+// next to the cookie as HARNESS_WP_SITE_ORIGIN. An env-carried cookie is
+// presented to that origin only — a repo-tracked page list must never be
+// able to redirect a session cookie to a third-party origin. A cookie
+// passed explicitly as --session-cookie is the operator's own choice and
+// stays valid on any URL.
+$pw_site_origin = getenv( 'HARNESS_WP_SITE_ORIGIN' );
+$pw_site_origin = is_string( $pw_site_origin ) ? $pw_site_origin : '';
 
 // ---------------------------------------------------------------------------
 // The report.
@@ -212,7 +231,20 @@ printf( "page-weight: session %s\n", '' !== $pw_cookie ? 'as the cart-fixture cu
 foreach ( $pw_urls as $url ) {
 	$pw_status = 0;
 	$pw_error  = '';
-	$html      = pw_fetch( $url, $pw_status, $pw_error, $pw_cookie );
+	// An env-carried session cookie goes to its minting origin only;
+	// anything else fetches as a guest, with one line saying so.
+	$pw_url_cookie = $pw_cookie;
+	if ( $pw_cookie_from_env && '' !== $pw_url_cookie ) {
+		$pw_parts  = parse_url( $url );
+		$pw_origin = is_array( $pw_parts ) && isset( $pw_parts['scheme'], $pw_parts['host'] )
+			? $pw_parts['scheme'] . '://' . $pw_parts['host'] . ( isset( $pw_parts['port'] ) ? ':' . $pw_parts['port'] : '' )
+			: '';
+		if ( '' === $pw_site_origin || $pw_origin !== $pw_site_origin ) {
+			printf( "page-weight: session cookie withheld from %s (minted for %s) — guest fetch\n", $url, '' !== $pw_site_origin ? $pw_site_origin : 'an unknown origin' );
+			$pw_url_cookie = '';
+		}
+	}
+	$html      = pw_fetch( $url, $pw_status, $pw_error, $pw_url_cookie );
 	if ( '' !== $pw_error || 200 !== $pw_status ) {
 		printf( "  %s  not fetched (status %d%s)\n", $url, $pw_status, '' !== $pw_error ? ": {$pw_error}" : '' );
 		continue;

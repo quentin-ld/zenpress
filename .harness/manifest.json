@@ -1,5 +1,5 @@
 {
-  "commit": "d6e5d07",
+  "commit": "9bcd238",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -104,6 +104,130 @@
     ".agents/skills/wp-patterns/SKILL.md": {
       "class": "owned",
       "sha256": "07625a7be782a532f97ec0603e35bfc2b0d7e25d99cec52b626290ec1ffaa5c6"
+    },
+    ".agents/skills/wp-performance/SKILL.md": {
+      "class": "owned",
+      "sha256": "379e9eb16a98ecd45d7e1e3c9e8af12499d53ac460086620a71fed2011d65335"
+    },
+    ".agents/skills/wp-performance/references/autoload-options.md": {
+      "class": "owned",
+      "sha256": "42d8465c18f87d2676281ce09534562d7f8f4a4c39342fab012c1b391458fbc8"
+    },
+    ".agents/skills/wp-performance/references/cron.md": {
+      "class": "owned",
+      "sha256": "54c56935bfd4845515df28c8d6ea801aedd2d5710980ba2f0c3829bf61bd74ff"
+    },
+    ".agents/skills/wp-performance/references/database.md": {
+      "class": "owned",
+      "sha256": "ffc6dc561228f2967f939ff4052711103a010f6c60bca442621ad94a051125de"
+    },
+    ".agents/skills/wp-performance/references/http-api.md": {
+      "class": "owned",
+      "sha256": "bb6a36c4e8287ea589e9c9571822729d6f005ccb1268a7212b21a346cbb22ba3"
+    },
+    ".agents/skills/wp-performance/references/measurement.md": {
+      "class": "owned",
+      "sha256": "906d0a8501b11cffc6bb86fd333bc7e96245124fbcc16a8d398e52ed7059b37e"
+    },
+    ".agents/skills/wp-performance/references/object-cache.md": {
+      "class": "owned",
+      "sha256": "9ee1ffc154564645b60772c1994a7080e376fbebc461ce5e277d92f1c7af8d2a"
+    },
+    ".agents/skills/wp-performance/references/query-monitor-headless.md": {
+      "class": "owned",
+      "sha256": "4985fc2eccfefd3c3e12531972d0a76813b2d8f1935203a1003b4ff2ecb317d1"
+    },
+    ".agents/skills/wp-performance/references/server-timing.md": {
+      "class": "owned",
+      "sha256": "a0f4886d5842cae8b36ff8b801c210fda760f8cb5c0eb958ca11035f499ae341"
+    },
+    ".agents/skills/wp-performance/references/wp-cli-doctor.md": {
+      "class": "owned",
+      "sha256": "6ac52e79e1d51e066cfcfefbe9431f5af75b6519bfe3edce70e24f5129acefd3"
+    },
+    ".agents/skills/wp-performance/references/wp-cli-profile.md": {
+      "class": "owned",
+      "sha256": "74f51a3caccde9a2deef9071bef0c70735868bff8a5e51cf9737308cdf59eac6"
+    },
+    ".agents/skills/wp-plugin-development/SKILL.md": {
+      "class": "owned",
+      "sha256": "fc3ef9524a28d3e1b0f5be78617da72846f7074edec6f4072f41de83ceeb90a3"
+    },
+    ".agents/skills/wp-plugin-development/references/data-and-cron.md": {
+      "class": "owned",
+      "sha256": "6a21d6a919b536ca8c748649450031ec71b7606845cabb089540dddb0313626f"
+    },
+    ".agents/skills/wp-plugin-development/references/debugging.md": {
+      "class": "owned",
+      "sha256": "045e6cfe9bfc77ddec277d4ce9b2ca3e90d3047281dbe4a58f18b4406c59cb6f"
+    },
+    ".agents/skills/wp-plugin-development/references/lifecycle.md": {
+      "class": "owned",
+      "sha256": "231fb911cff2402b6701591a10e202e86cef0c4ea4d7053168fdd7ba02d0a91e"
+    },
+    ".agents/skills/wp-plugin-development/references/security.md": {
+      "class": "owned",
+      "sha256": "8b673d60948932a00099664a79b1f92094e1ed2af9c6b3f80d637db8315ddaa5"
+    },
+    ".agents/skills/wp-plugin-development/references/settings-api.md": {
+      "class": "owned",
+      "sha256": "535fde7f0194f6f14e999d6d691f3e9b696d0da2425fa737254628c9c5d20ceb"
+    },
+    ".agents/skills/wp-plugin-development/references/structure.md": {
+      "class": "owned",
+      "sha256": "00ae05f608a594e7be557d41aa8bf3b9240a4ce84986cbf11ab7a419f48fdb03"
+    },
+    ".agents/skills/wp-plugin-directory-guidelines/SKILL.md": {
+      "class": "owned",
+      "sha256": "21b1ccad3ba6a9c263e6e157e4e7c14542e4662821bd35ab74b605c4cbe6d6c2"
+    },
+    ".agents/skills/wp-plugin-directory-guidelines/references/gpl-compliance.md": {
+      "class": "owned",
+      "sha256": "b89af52fa2a935609a883508cc5d3b0f517ee717c4ff09446d33a406e84c3151"
+    },
+    ".agents/skills/wp-plugin-directory-guidelines/references/guideline-review-checklist.md": {
+      "class": "owned",
+      "sha256": "8b382bbf6d3f13c873207d6118c0c7b86a5ac3beeaedfd5c36db75ab749b2455"
+    },
+    ".agents/skills/wp-plugin-directory-guidelines/references/naming-rules.md": {
+      "class": "owned",
+      "sha256": "48b8358b5fa78eadb150394c7e6e9defd9a1a98c3bd0a1b745cc82a89f5920b2"
+    },
+    ".agents/skills/wp-plugin-directory-guidelines/references/plugin-check.md": {
+      "class": "owned",
+      "sha256": "afe678b17b7e1b7507a5cf6c7b117e4ee3c360290470663cce18c679ad360aa9"
+    },
+    ".agents/skills/wp-project-triage/SKILL.md": {
+      "class": "owned",
+      "sha256": "9644b1325a45e505619f948fdc4cf47c45e801f84a9838c96e09467e36d62810"
+    },
+    ".agents/skills/wp-rest-api/SKILL.md": {
+      "class": "owned",
+      "sha256": "840b7566b8d4277d14872a4f835b9640c7b384c5adff0309d9870f5adbf2bb71"
+    },
+    ".agents/skills/wp-rest-api/references/authentication.md": {
+      "class": "owned",
+      "sha256": "5ec3a866c0d4e956779f1048703835b70f5ba183442ad6a2239d4c1313ae4703"
+    },
+    ".agents/skills/wp-rest-api/references/custom-content-types.md": {
+      "class": "owned",
+      "sha256": "a14caa1cc672022f9773e7fa9fec97f524b59e0a6fe62ea4aa4dcafd53780a75"
+    },
+    ".agents/skills/wp-rest-api/references/discovery-and-params.md": {
+      "class": "owned",
+      "sha256": "7fd320f42b0b3d75f750a84c91d15281eec273701fe4b89fe194a2c323d3f71b"
+    },
+    ".agents/skills/wp-rest-api/references/responses-and-fields.md": {
+      "class": "owned",
+      "sha256": "1a10fe4b8b73d82421456a9e864590bb061d96dc5f4a79c236e74445f404df54"
+    },
+    ".agents/skills/wp-rest-api/references/routes-and-endpoints.md": {
+      "class": "owned",
+      "sha256": "abcb570b61bc114337db7845f6da72d9f3c581d9b3a32997d703be0b586f0b35"
+    },
+    ".agents/skills/wp-rest-api/references/schema.md": {
+      "class": "owned",
+      "sha256": "05e2c9557d9d8a89010ac1b0f7b17dadbdf596490bcecedfc62c3c4a28333a4e"
     },
     ".agents/skills/writing-for-agents/SKILL.md": {
       "class": "owned",
@@ -307,7 +431,7 @@
     },
     "bin/cart-seed.php": {
       "class": "owned",
-      "sha256": "35aa0dafc551720d515316563d8cba14d25ceb01e363f2ecda502d5922eb5dba"
+      "sha256": "8b82bb67865651f5fd710b6e5b90b87829af4daf61a36497ecb0082fafa698a5"
     },
     "bin/check-block-markup.php": {
       "class": "owned",
@@ -323,7 +447,7 @@
     },
     "bin/check-page-weight.php": {
       "class": "owned",
-      "sha256": "19a4145a8b3acfb0f0a0e75a258171cf80efa75093ebeae56362f25f1a0ea18f"
+      "sha256": "44103fde76e7a2300e10964bd77e808844369750fd7969975c88ec6af307044f"
     },
     "bin/check-prose-drift.php": {
       "class": "owned",
@@ -343,7 +467,7 @@
     },
     "bin/harness": {
       "class": "owned",
-      "sha256": "0a120ed678ad50f638dc86c1c143592eacc0dd8549ad72411a606fddb410c6d9"
+      "sha256": "34b7ee50a2a08f7797fb99919e9f154cd2a6b03eaaeb8cc92d6f5aa847c02685"
     },
     "bin/install-wp-tests.sh": {
       "class": "owned",
@@ -351,7 +475,7 @@
     },
     "bin/visual-check.mjs": {
       "class": "owned",
-      "sha256": "e12624a89a968a290615295569e399853ccab3ce4d621251ed121b8562134842"
+      "sha256": "19d36d75a8ef11406e0fdcdcf38a7f6473a8cb960f4a3f8f1037cfba0af881b9"
     },
     "composer.json": {
       "class": "merge",

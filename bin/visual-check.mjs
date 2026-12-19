@@ -19,7 +19,12 @@
  * fixture's session cookie, `HARNESS_WP_AUTH_COOKIE` (`name=value`, set
  * by the runtime) presents it in every capture context — the cart routes
  * answer an empty-cart shell to a sessionless request, and the pair
- * exists to judge the document the template produces.
+ * exists to judge the document the template produces. The cookie is
+ * presented to the origin that minted it only — `HARNESS_WP_SITE_ORIGIN`,
+ * exported by the runtime next to the cookie — so a
+ * repo-tracked page list cannot redirect a session cookie to a
+ * third-party origin; any other URL captures as a guest, with a line
+ * saying so.
  *
  * Usage, through the project's runtime (which runs this on the host, where
  * the browser lives):
@@ -102,6 +107,8 @@ for (const url of urls) {
 const authCookie = process.env.HARNESS_WP_AUTH_COOKIE || '';
 const authCookieName = authCookie.slice(0, Math.max(authCookie.indexOf('='), 0));
 const authCookieValue = authCookie.slice(authCookie.indexOf('=') + 1);
+// The origin that minted the cookie; the cookie goes nowhere else.
+const siteOrigin = process.env.HARNESS_WP_SITE_ORIGIN || '';
 
 // --- the browser -------------------------------------------------------------
 const chromium =
@@ -184,14 +191,24 @@ const capture = async (url, viewport) => {
     reducedMotion: 'reduce',
   });
   if (authCookie) {
-    await context.addCookies([
-      {
-        name: authCookieName,
-        value: authCookieValue,
-        url: new URL(url).origin,
-        httpOnly: true,
-      },
-    ]);
+    const target = new URL(url).origin;
+    if (siteOrigin && target === siteOrigin) {
+      await context.addCookies([
+        {
+          name: authCookieName,
+          value: authCookieValue,
+          url: target,
+          httpOnly: true,
+        },
+      ]);
+    } else {
+      // Fail closed: the session cookie goes to the origin that minted it
+      // and nowhere else. A URL from a repo-tracked page list is not
+      // automatically a page this operator meant to carry a session to.
+      console.log(
+        `visual-check: session cookie withheld from ${target} (minted for ${siteOrigin || 'an unknown origin'}) — guest capture`
+      );
+    }
   }
   const page = await context.newPage();
   try {

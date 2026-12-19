@@ -281,4 +281,12 @@ if ( ! is_string( $harness_cart_value ) || '' === $harness_cart_value ) {
 // phpcs:ignore WordPress.Security.EscapeOutput -- A CLI report, not a page: WordPress's escaping layer does not exist here.
 echo "cart-seed: seeded -- captures: log in as {$harness_cart_login}\n";
 echo "cart-seed: auth-cookie {$harness_cart_name}={$harness_cart_value}\n";
+// The origin that minted the cookie, so the capture tools can carry it to
+// that origin only — a repo-tracked page list must never be able to
+// redirect a session cookie to a third-party origin.
+$harness_cart_port   = wp_parse_url( home_url(), PHP_URL_PORT );
+$harness_cart_origin = wp_parse_url( home_url(), PHP_URL_SCHEME ) . '://' . wp_parse_url( home_url(), PHP_URL_HOST )
+	. ( $harness_cart_port ? ':' . $harness_cart_port : '' );
+// phpcs:ignore WordPress.Security.EscapeOutput -- A CLI report, not a page: WordPress's escaping layer does not exist here.
+echo "cart-seed: site-origin {$harness_cart_origin}\n";
 exit( 0 );
