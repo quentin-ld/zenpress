@@ -1,0 +1,32 @@
+{
+  "$schema": "../vendor/infection/infection/resources/schema.json",
+  "source": {
+    "directories": [".."],
+    "excludes": [
+      "../vendor",
+      "../node_modules",
+      "../tests",
+      "../fixtures",
+      "../assets/build",
+      "../build",
+      "../dist",
+      "../.cache",
+      "../.config",
+      "../.git",
+      "../.harness",
+      "../languages"
+    ]
+  },
+  "logs": {
+    "text": "../.cache/infection/infection.log",
+    "summary": "../.cache/infection/infection-summary.log",
+    "json": "../.cache/infection/infection.json"
+  },
+  "mutators": {
+    "@default": true
+  },
+  "phpUnit": {
+    "configDir": "."
+  },
+  "timeout": 20
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+	Project-specific PHP_CodeSniffer exceptions — PROJECT-OWNED (seed).
+
+	Created once by the factory harness update and never overwritten. The
+	canonical ruleset `.config/phpcs.xml` IS managed and regenerated on every
+	update — put your own exceptions HERE, never in there.
+
+	Two rules of thumb before adding an entry:
+	  - An exclusion is a decision, not a fix. Say why, in a comment here.
+	  - Exclude the narrowest thing that covers the case; a blanket pattern
+	    hides every future finding, including the ones you wanted to see.
+
+	Optional — text-domain checking: uncomment the line below and replace the
+	value with your project slug (the text domain of your translations).
+	Without it, WPCS cannot verify that __()/esc_html__() calls use your
+	domain; with it, a mismatched domain is an error.
+-->
+<ruleset name="project">
+	<!-- <config name="text_domain" value="your-project-slug"/> -->
+
+	<!-- Example exception (adapt or delete):
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>*/inc/legacy/*</exclude-pattern>
+	</rule>
+	-->
+</ruleset>

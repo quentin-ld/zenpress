@@ -1,0 +1,40 @@
+# Fleet-canonical PHPStan configuration — MANAGED by wp-harness-factory.
+# Edits here are overwritten by the next harness update. Project parameters
+# and `ignoreErrors` belong in `.config/phpstan-project.neon` (project-owned
+# seed), included below and never overwritten.
+#
+# The level and the three includes are the fleet floor: raising either is a
+# single upstream change rather than one per project.
+#
+# `includes`, `tmpDir` and `excludePaths` resolve from THIS file's directory,
+# hence the `../` prefixes. Always run PHPStan from the project root:
+#   vendor/bin/phpstan analyse -c .config/phpstan.neon <paths>
+includes:
+    - ../vendor/szepeviktor/phpstan-wordpress/extension.neon
+    - ../vendor/phpstan/phpstan-strict-rules/rules.neon
+    - ../vendor/phpstan/phpstan-deprecation-rules/rules.neon
+    - phpstan-project.neon
+
+parameters:
+    level: 8
+    # The PHP the code is written for, so PHPStan checks against the
+    # project's declared floor rather than the runtime PHP. Same declaration
+    # as `testVersion` in `.config/phpcs.xml`.
+    phpVersion: 80100
+    # Result cache outside the tracked tree: `.cache/` is gitignored in every
+    # project and excluded from the release archive, so the cache survives a
+    # container rebuild and never ships. PHPStan still invalidates on PHP
+    # version and analysed-source changes.
+    tmpDir: ../.cache/phpstan
+    # Generated and vendored trees are never analysed.
+    excludePaths:
+        analyseAndScan:
+            - ../vendor/*
+            - ../node_modules/*
+            # Test scaffolding and managed WP-CLI eval-file payloads under
+            # tests/ are not product src: bootstrap.php, check-antipatterns.php,
+            # check-blocks.php and render-theme.php run outside the level-8
+            # product contract (WP-CLI bootstrap / eval-file lifecycle).
+            # Project-specific analysis exceptions stay in the project-owned
+            # seed `.config/phpstan-project.neon` (never overwritten).
+            - ../tests/*

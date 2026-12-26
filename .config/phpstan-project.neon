@@ -1,0 +1,30 @@
+# Project-specific PHPStan parameters — PROJECT-OWNED (seed).
+#
+# Created once by the factory harness update and never overwritten. The
+# canonical `.config/phpstan.neon` IS managed and regenerated on every
+# update — put your own parameters and `ignoreErrors` HERE, never in there.
+#
+# The floor is level 8 with the strict and deprecation rules. Two rules of
+# thumb before adding an entry to `ignoreErrors`:
+#   - An exclusion is a decision, not a fix. Say why, in a comment here.
+#   - Exclude the narrowest thing that covers the case. A blanket `#.*#`
+#     hides every future finding, including the ones you wanted to see.
+#
+# A third-party dependency's types are the usual reason for an ignore, and
+# `scanFiles` is usually better than an ignore:
+#
+#     parameters:
+#         scanFiles:
+#             - vendor/acme/library/src/functions.php
+#
+# Optional — bootstrap: the canonical config deliberately names no bootstrap
+# file (only projects that carry one get the line). If your project loads
+# constants or stubs before analysis, add them here. Paths in THIS file
+# resolve relative to its own directory (.config/), exactly like the
+# canonical config's includes — so a bootstrap sitting next to this seed is
+# named bare, without the .config/ prefix:
+#
+#     parameters:
+#         bootstrapFiles:
+#             - phpstan-bootstrap.php
+parameters:

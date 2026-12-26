@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="../tests/bootstrap.php"
+         colors="true"
+         beStrictAboutOutputDuringTests="true">
+    <testsuites>
+        <testsuite name="integration">
+            <directory>../tests/Integration</directory>
+        </testsuite>
+    </testsuites>
+    <!--
+      Coverage filter — MANAGED, project-agnostic by design (W8.4a-fix,
+      gaps C30/C31). PHPUnit writes NO report without a coverage section
+      ("No filter is configured, code coverage will not be processed"), and
+      a green run without a report is a false green: tests/run-coverage.sh
+      refuses named when the clover report is absent or empty, and
+      tests/mutation.sh refuses named when the config declares no coverage
+      section. (This comment deliberately avoids the literal element name:
+      mutation.sh detects the section by grepping it.)
+
+      The include is the project root minus the same excluded trees as the
+      managed .config/infection.json source scope, so the coverage perimeter
+      matches the mutation perimeter (root-level PHP files plus top-level
+      source directories; vendored, generated, cache and dev trees
+      excluded). This is a deliberate SUPERSET of legacy project-specific
+      includes (for example ../inc plus the root plugin file): a shared
+      managed config cannot name project-specific paths, and the coverage
+      ratio is report class (ADR 0007) — it never blocks. Projects that need
+      narrower includes own their unit-suite config (.config/phpunit.xml.dist
+      and friends are project-owned); the integration arm of
+      tests/run-coverage.sh deliberately accepts only this managed config.
+      Reports are requested on the command line (coverage-clover /
+      coverage-xml flags), never declared here.
+    -->
+    <coverage>
+        <include>
+            <directory suffix=".php">..</directory>
+        </include>
+        <exclude>
+            <directory suffix=".php">../vendor</directory>
+            <directory suffix=".php">../node_modules</directory>
+            <directory suffix=".php">../tests</directory>
+            <directory suffix=".php">../fixtures</directory>
+            <directory suffix=".php">../assets/build</directory>
+            <directory suffix=".php">../build</directory>
+            <directory suffix=".php">../dist</directory>
+            <directory suffix=".php">../.cache</directory>
+            <directory suffix=".php">../.config</directory>
+            <directory suffix=".php">../.git</directory>
+            <directory suffix=".php">../.harness</directory>
+            <directory suffix=".php">../languages</directory>
+        </exclude>
+    </coverage>
+</phpunit>

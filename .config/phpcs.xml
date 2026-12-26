@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<!--
+	Fleet-canonical PHP_CodeSniffer ruleset — MANAGED by wp-harness-factory.
+	Edits in this file are overwritten by the next harness update. Project
+	exceptions belong in `.config/phpcs-project.xml` (project-owned seed),
+	which is included below and never overwritten.
+
+	The standard is the fleet floor: WordPress (Core + Extra + Docs),
+	PHPCompatibilityWP checked against the declared PHP floor, and
+	VariableAnalysis. PHP only: JavaScript belongs to ESLint and CSS to
+	Stylelint, both run through wp-scripts.
+
+	Run PHPCS from the project root: the project seed include below is
+	resolved from the working directory, not from this file.
+-->
+<ruleset name="wp-harness">
+	<description>WordPress Coding Standards — fleet canonical ruleset.</description>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+	<rule ref="VariableAnalysis"/>
+
+	<!-- Declared PHP floor, so PHPCompatibility checks against it. -->
+	<config name="testVersion" value="8.1-"/>
+
+	<!-- PHP only: PHP_CodeSniffer's default extension list includes js/css,
+	     which would report non-defects against the wrong standard. -->
+	<arg name="extensions" value="php"/>
+
+	<!-- Warnings are informational; only errors fail the gate. -->
+	<config name="ignore_warnings_on_exit" value="1"/>
+
+	<!-- Generated and vendored trees. -->
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/.config/*</exclude-pattern>
+	<exclude-pattern>*/assets/build/*</exclude-pattern>
+	<exclude-pattern>*/build/*</exclude-pattern>
+
+	<!-- Harness cache root: PHPStan result/container caches and the
+	     wp-tests WordPress copy live here. Scanning the project root
+	     (`.`) must never open them — measured: the PHPStan container
+	     dump alone reports ~14k false violations. -->
+	<exclude-pattern>*/.cache/*</exclude-pattern>
+
+	<!-- Generated translation files (wp i18n make-php writes one generated
+	     line nobody edits). -->
+	<exclude-pattern>*/languages/*.l10n.php</exclude-pattern>
+
+	<!-- Test scaffolding and WordPress test doubles: not product code. -->
+	<exclude-pattern>*/tests/bootstrap.php</exclude-pattern>
+	<exclude-pattern>*/tests/stubs/*</exclude-pattern>
+
+	<!-- Standalone CLI checker: WordPress is never loaded, so the
+	     WordPress.WP.AlternativeFunctions sniffs would fire on its own
+	     reporting block (same exclusion the legacy harness carried). -->
+	<exclude-pattern>*/tests/check-antipatterns.php</exclude-pattern>
+
+	<!-- Managed WP-CLI eval-file payloads (W6.2): executed inside WordPress
+	     through `wp eval-file`, never loaded as product code. Same narrow
+	     file-by-file exclusion class as the standalone scanner above (the
+	     project's own tests under tests/ stay linted). -->
+	<exclude-pattern>*/tests/check-blocks.php</exclude-pattern>
+	<exclude-pattern>*/tests/render-theme.php</exclude-pattern>
+
+	<!-- Directory index placeholder. -->
+	<exclude-pattern>*/index.php</exclude-pattern>
+
+	<!-- Project-owned exceptions (seed, never overwritten). -->
+	<rule ref="./.config/phpcs-project.xml"/>
+</ruleset>

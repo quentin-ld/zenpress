@@ -1,0 +1,80 @@
+# Reference template for `.config/wp-tests.env`.
+#
+# Copy this file to `.config/wp-tests.env` and adjust the database credentials
+# for your local DDEV project. The real env file is gitignored and is never
+# overwritten by the factory. Sourcing this template only exports values; it
+# creates no files or directories.
+#
+# The accepted grammar is deliberately strict: comments, literal NAME=value
+# assignments (with optional `export`) and `export NAME ...` statements only.
+# Expansion, command substitution, `declare`/`typeset`, `eval`, `source`,
+# inline comments and other active shell syntax are refused before sourcing.
+# Single-quote values containing spaces, dollar signs, backticks or shell
+# metacharacters; those characters are literal only inside single quotes.
+# Expansion in double-quoted or unquoted values remains refused.
+
+TMPDIR=".cache/wp-tests/tmp"
+WP_CORE_DIR=".cache/wp-tests/wordpress"
+WP_TESTS_DIR=".cache/wp-tests/wordpress-tests-lib"
+
+# The installer and integration runner canonicalize these paths, require them
+# to be pairwise disjoint existing real directories when validating a pair, and
+# refuse paths outside this cache, symbolic links and special file types. The
+# runner never creates a missing cache or any cache directory.
+
+# Match your local DDEV database configuration. DB_NAME must match
+# [A-Za-z0-9_]+ so it cannot be interpreted as a database-client option. Use a
+# dedicated test database: the WordPress test library drops and recreates its
+# `wptests_` tables during integration installation, never the site's `wp_`
+# tables.
+export WP_TEST_DB_NAME="local"
+export WP_TEST_DB_USER="root"
+export WP_TEST_DB_PASSWORD="root"
+export WP_TEST_DB_HOST="localhost"
+
+export TMPDIR WP_CORE_DIR WP_TESTS_DIR WP_TEST_DB_NAME WP_TEST_DB_USER WP_TEST_DB_PASSWORD WP_TEST_DB_HOST
+
+# One-time install at the actual site version (the last argument `true` skips
+# CREATE DATABASE for an existing database), then run the integration suite:
+#   source .config/wp-tests.env
+#   bash tests/install-wp-tests.sh "$WP_TEST_DB_NAME" "$WP_TEST_DB_USER" "$WP_TEST_DB_PASSWORD" "$WP_TEST_DB_HOST" "$(wp core version --path=/var/www/html)" true
+#   bash tests/run-integration.sh
+#
+# Omitting the version also selects the actual site. Explicit versions are exact
+# tagged stable x.y or x.y.z requests, never branch-prefix upgrades; initial
+# x.y.0 canonicalizes to x.y. `latest` alone queries the version API in memory;
+# every offer must resolve to one canonical identity, and distinct multi-offer
+# responses are refused as ambiguous. Nightly, trunk, alpha and beta/RC are
+# refused before writes. Prerelease refusal:
+# Beta/RC WordPress versions are refused until immutable upstream archives are available.
+# Malformed-version fallback:
+# Unsupported WordPress version. Use one tagged stable version in x.y or x.y.z form; beta/RC are refused until immutable upstream archives are available.
+# For initial stable x.y, core and stamps stay x.y while the develop archive,
+# config ref and archive root use x.y.0; patch x.y.z remains unchanged. Reverify
+# this upstream convention for each future initial stable; missing refs fail
+# closed without a mutable-branch fallback.
+# A different site/test version requires this per-invocation prefix only:
+#   WP_HARNESS_ALLOW_WP_VERSION_MISMATCH=true bash tests/run-integration.sh
+# An active WP_HARNESS_ALLOW_WP_VERSION_MISMATCH assignment in this env file is
+# refused. The opt-in never waives core/test stamp, config or path mismatches.
+#
+# Active assignments here for WP_TESTS_SKIP_INSTALL, WP_MULTISITE,
+# WP_TESTS_MULTISITE, WP_TESTS_SKIP_UPLOADS_CONSTANT,
+# WP_TESTS_UPLOADS_RUN_ID, GITHUB_EVENT_NAME or GITHUB_REF are refused.
+# Per-invocation values are unset with a warning so they cannot skip installs
+# or change the single-site plugin test mode.
+#
+# Existing caches must be a complete VALID pair with exact matching
+# `.wp-harness-version` stamps, actual core version, static wp-tests-config.php
+# and literal ABSPATH. Partial, unstamped or mismatched caches are refused
+# before downloads, deletion, directory creation or DB changes. Preserve and
+# back up such a cache, then install into a fresh empty cache; never add stamps
+# retrospectively. Stable-only grammar intentionally invalidates previously
+# stamped beta/RC pairs; preserve them and reinstall fresh, never re-stamp.
+# Relative paths are resolved once from the project root.
+#
+# wp-tests-config.php must contain exactly one static definition of each DB_*
+# setting, WP_TESTS_DOMAIN, WP_TESTS_EMAIL, WP_TESTS_TITLE and
+# WP_PHP_BINARY='php', plus exactly one $table_prefix = 'wptests_'; assignment.
+# Missing, duplicate, dynamic or different required values are refused before
+# stamps or PHPUnit, protecting both consumer readiness and site tables.

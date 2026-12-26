@@ -1,0 +1,102 @@
+{
+  "bundle_roots": [
+    "harness",
+    "harness-shared"
+  ],
+  "factory_commit": "f2a033944710c6c1eeac8d66f18729d1a1d16d4d",
+  "factory_dirty": true,
+  "files": {
+    ".config/i18n.env": {
+      "ownership": "seed",
+      "sha256": "3fabdf05e7298adc67e8a328390e16f34a93cc9ebbd767b9c073d1e09ca7402a"
+    },
+    ".config/infection.json": {
+      "ownership": "managed",
+      "sha256": "7b42f4cc29fd794c22a7b995cb6b1a42abd13b675757a61a28a9b590a130f20e"
+    },
+    ".config/phpcs-project.xml": {
+      "ownership": "seed",
+      "sha256": "de3eaa03ba44b65af4345b9b79de85d758a4b119ef03c9083dcdc44f45b855f8"
+    },
+    ".config/phpcs.xml": {
+      "ownership": "managed",
+      "sha256": "8dd4d0518a4dc2db93cca3b13a7f424fbbd8e095e7b7d0e4e95c516549a83a24"
+    },
+    ".config/phpstan-project.neon": {
+      "ownership": "seed",
+      "sha256": "7794ee79316dd4e4d787d5cf4ba82aeef1e8872a1da759947ac9c35e87aa1ab8"
+    },
+    ".config/phpstan.neon": {
+      "ownership": "managed",
+      "sha256": "ff09e963ea93f28fe5eea4b524415a7309d78f7ad48e8b47a85fa7de891d8b28"
+    },
+    ".config/phpunit.integration.xml.dist": {
+      "ownership": "managed",
+      "sha256": "211c58622eefe2173b3678d0d10ef27ef8362dabbc8de772e4927dd39fe53b25"
+    },
+    ".config/wp-tests-env.example": {
+      "ownership": "managed",
+      "sha256": "88d75517e84877bac4fd020d43b91e752201064a8ded117ae19886d558df222c"
+    },
+    ".harness/README.md": {
+      "ownership": "managed",
+      "sha256": "a2347f4a79c9f658ca2342eb25fcd152501395632005d5caf3ea55b69b1ea002"
+    },
+    "tests/bootstrap-project.php": {
+      "ownership": "seed",
+      "sha256": "e0dba7d1d5c336b0212063c5a00e90c8df0be926316f931721430c0e63e595f2"
+    },
+    "tests/bootstrap.php": {
+      "ownership": "managed",
+      "sha256": "bcd4c09e5004a2d7f2b410e9a32f1d75b5402a09064f27a08cab1ce0f7505b0c"
+    },
+    "tests/check-antipatterns.php": {
+      "ownership": "managed",
+      "sha256": "000a0e75addd87cb01ad90a2d068e33d57f116640a4e5a0ffcd0b122c7b9baf2"
+    },
+    "tests/check-blocks.php": {
+      "ownership": "managed",
+      "sha256": "30602601874c07d887394ce6864e1b0bdc030ac27f61a08d01b06311f2a94096"
+    },
+    "tests/check-readme.sh": {
+      "ownership": "managed",
+      "sha256": "517e51e36d5908c801ddeb026485bc0f1db1b694c1caa2b845fd3c49740ca972"
+    },
+    "tests/counterfactual.sh": {
+      "ownership": "managed",
+      "sha256": "b803b8a544030d90d04cad457258b62013bf03bd4bfd1d34135070bbcd40d8ac"
+    },
+    "tests/install-wp-tests.sh": {
+      "ownership": "managed",
+      "sha256": "2499bb872ce148484669d3dbd01f778c4685a0ade1b463549be2ca6459fa7eec"
+    },
+    "tests/mutation.sh": {
+      "ownership": "managed",
+      "sha256": "1bfd79d2a537ee3d10937de3ddd054dcc2abdd2949c808714426503e0b2ee59a"
+    },
+    "tests/render-theme.php": {
+      "ownership": "managed",
+      "sha256": "fe117942cf19cd200048bdb10c1068ba26639cc4ec0551b068f0911ed62214c2"
+    },
+    "tests/run-coverage.sh": {
+      "ownership": "managed",
+      "sha256": "13b32a39ae74a3fc5214cb3a5a1d61b7a056ca718faff5ea0cb4c689cd164d4d"
+    },
+    "tests/run-i18n.sh": {
+      "ownership": "managed",
+      "sha256": "6db0d47ec3efed57ac744c4e547a4f8cda1f7d7a1d0031a349d0b730d6a34a45"
+    },
+    "tests/run-integration.sh": {
+      "ownership": "managed",
+      "sha256": "507fc04d0fcd0792b2e5d7e3fed15b0950d02c933f9820b702aa1de32f2419e1"
+    },
+    "tests/sync-readme-compat.sh": {
+      "ownership": "managed",
+      "sha256": "6486db3b1c960c92b96c08c1c271626fbc04f46800f235278f473b5e1ae477b4"
+    }
+  },
+  "harness_version": "0.1.0.dev0",
+  "overridden": {},
+  "pipeline": "plugin",
+  "schema": 2
+}
