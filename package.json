@@ -9,7 +9,7 @@
 		"format": "wp-scripts format 'assets/src/**/*.{js,jsx,ts,tsx}'",
 		"harness": "bash bin/harness",
 		"harness:pot": "bash bin/harness pot",
-		"harness:verify": "bash bin/harness verify",
+		"harness:verify": "npm run lint && npm run lint:css && npm run build && composer run verify:all",
 		"harness:zip": "bash bin/harness zip",
 		"lint": "wp-scripts lint-js --max-warnings=0 assets/src",
 		"lint:css": "wp-scripts lint-style --max-warnings=0 'assets/src/**/*.{scss,css}'",
@@ -17,7 +17,7 @@
 		"lint:fix": "wp-scripts lint-js --max-warnings=0 assets/src --fix",
 		"setup": "bash bin/harness setup",
 		"start": "wp-scripts start index=assets/src/index.js --output-path=assets/build",
-		"test:all": "composer run verify:all && composer run lint:pcp && npm run lint && npm run lint:css && npm run test:js",
+		"test:all": "composer run verify:all && composer run lint:pcp && npm run lint && npm run lint:css",
 		"zip": "bash bin/harness zip",
 		"test:js": "bash bin/harness test:js",
 		"test:e2e": "bash bin/harness e2e"

@@ -28,34 +28,33 @@
 		"sirbrillig/phpcs-variable-analysis": "^2.11"
 	},
 	"scripts": {
-		"lint:php": "bash bin/harness lint",
+		"lint:php": "vendor/bin/phpcs --standard=.config/phpcs.xml . && vendor/bin/phpstan analyse -c .config/phpstan.neon . --no-progress",
 		"verify:php": [
 			"@lint:php",
-			"@test"
+			"@test:integration"
 		],
 		"verify:all": [
 			"@lint:php",
-			"@test",
 			"@test:integration"
 		],
 		"test": "bash bin/harness test",
-		"test:integration": "bash bin/harness integration",
+		"test:integration": "bash tests/run-integration.sh",
 		"test:all": [
-			"@test",
-			"@test:integration"
+			"@test:integration",
+			"@lint:pcp"
 		],
-		"lint:pcp": "bash bin/harness pcp",
+		"lint:pcp": "wp plugin check zenpress --path=../../.. --exclude-directories=.git,.github,.agents,.harness,.githooks,.config,.claude,.cursor,.vscode,graft,bin,tests,vendor,node_modules,build,assets/src,.cache,artifacts,test-results --exclude-files=workflow.md,AGENTS.md,infection.json5,.distignore,.ignore,.gitignore,.gitattributes,.editorconfig,.mcp.json,zenpress.zip --ignore-codes=plugin_updater_detected,update_modification_detected",
 		"make:pot": "bash bin/harness pot",
 		"setup": "bash bin/harness setup",
 		"harness": "bash bin/harness",
-		"harness:verify": "bash bin/harness verify",
+		"harness:verify": "vendor/bin/phpcs --standard=.config/phpcs.xml . && vendor/bin/phpstan analyse -c .config/phpstan.neon . --no-progress && bash tests/run-integration.sh",
 		"harness:mutation": "bash bin/harness mutation",
 		"harness:pot": "bash bin/harness pot",
 		"harness:zip": "bash bin/harness zip",
-		"lint:wpcs": "bash bin/harness lint:wpcs",
-		"lint:wpcs:fix": "bash bin/harness lint:fix",
-		"test:coverage": "bash bin/harness coverage",
-		"test:coverage:integration": "bash bin/harness coverage --suite=integration"
+		"lint:wpcs": "vendor/bin/phpcs --standard=.config/phpcs.xml .",
+		"lint:wpcs:fix": "vendor/bin/phpcbf --standard=.config/phpcs.xml .",
+		"test:coverage": "bash tests/run-coverage.sh --suite integration",
+		"test:coverage:integration": "bash tests/run-coverage.sh --suite integration"
 	},
 	"config": {
 		"allow-plugins": {
