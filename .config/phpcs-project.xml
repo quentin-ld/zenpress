@@ -1,27 +1,39 @@
 <?xml version="1.0"?>
 <!--
 	Project-specific PHP_CodeSniffer exceptions — PROJECT-OWNED (seed).
+	W8.5 reprise réelle : rempli par l'opérateur sur le worktree réel selon la
+	checklist validée (D1/D2, décision Q-section 7) : text_domain=zenpress
+	(ligne documentée du seed factory, décommentée) + les 2 exceptions
+	projet ZenPress reportées depuis l'ancien .config/phpcs-project.xml
+	(préservé byte-identique dans l'historique Git du clone et dans
+	/home/quentin/_DDEV/wp-harness-factory/.private/w8-5/preserved-legacy/zenpress/).
 
-	Created once by the factory harness update and never overwritten. The
-	canonical ruleset `.config/phpcs.xml` IS managed and regenerated on every
-	update — put your own exceptions HERE, never in there.
-
-	Two rules of thumb before adding an entry:
-	  - An exclusion is a decision, not a fix. Say why, in a comment here.
-	  - Exclude the narrowest thing that covers the case; a blanket pattern
-	    hides every future finding, including the ones you wanted to see.
-
-	Optional — text-domain checking: uncomment the line below and replace the
-	value with your project slug (the text domain of your translations).
-	Without it, WPCS cannot verify that __()/esc_html__() calls use your
-	domain; with it, a mismatched domain is an error.
+	An exclusion is a decision, not a fix. Both of the ones below say why.
 -->
-<ruleset name="project">
-	<!-- <config name="text_domain" value="your-project-slug"/> -->
+<ruleset name="zenpress-project">
+	<!-- Text-domain checking: WPCS verifies __()/esc_html__() calls use the
+	     project domain (checklist D1 : reporter dans le seed). -->
+	<config name="text_domain" value="zenpress"/>
 
-	<!-- Example exception (adapt or delete):
-	<rule ref="WordPress.Files.FileName">
-		<exclude-pattern>*/inc/legacy/*</exclude-pattern>
-	</rule>
+	<!--
+		`inc/snippets/` is built from paired files: `name.php` holds a snippet
+		and `name.meta.php` holds that same snippet's metadata. The metadata
+		file exists to be read by `zenpress_extract_snippet_metadata()`, which
+		looks for exactly that double extension — the pairing is the design,
+		and the suffix is how the loader finds it. Scoped to the one directory.
+		(reporté depuis l'ancien seed projet, checklist D2)
 	-->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>*/inc/snippets/meta/*</exclude-pattern>
+	</rule>
+
+	<!--
+		Same reasoning for `inc/classes/`: each file is named after the thing it
+		integrates with (`cache-enabler.php`, `autoptimize.php`), not after its
+		class. The directory already says these are classes, so a `class-`
+		prefix would only repeat it. (reporté depuis l'ancien seed projet, D2)
+	-->
+	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
+		<exclude-pattern>*/inc/classes/*</exclude-pattern>
+	</rule>
 </ruleset>

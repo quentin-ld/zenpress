@@ -1,30 +1,49 @@
 # Project-specific PHPStan parameters — PROJECT-OWNED (seed).
+# W8.5 reprise réelle : rempli par l'opérateur sur le worktree réel selon la
+# checklist validée (D3/D4/D5, section 7), avec deux écarts NAMÉS consignés
+# au rapport (arbitrage owner) :
 #
-# Created once by the factory harness update and never overwritten. The
-# canonical `.config/phpstan.neon` IS managed and regenerated on every
-# update — put your own parameters and `ignoreErrors` HERE, never in there.
+# 1) CHEMIN DU BOOTSTRAP : la ligne documentée dans le seed factory
+#    (`.config/phpstan-bootstrap.php`) résout en `.config/.config/...` car
+#    PHPStan résout les chemins relatifs d'un fichier inclus relativement à
+#    CE fichier (le seed vit dans `.config/`) — erreur empirique constatée
+#    au gate (« Could not read file: .../.config/.config/phpstan-bootstrap.php »).
+#    Forme relative correcte utilisée ici : `phpstan-bootstrap.php`.
+#    Écart avec la ligne documentée du template factory -> point d'arbitrage
+#    (correction du template factory en vague ultérieure, hors W8.4a).
 #
-# The floor is level 8 with the strict and deprecation rules. Two rules of
-# thumb before adding an entry to `ignoreErrors`:
-#   - An exclusion is a decision, not a fix. Say why, in a comment here.
-#   - Exclude the narrowest thing that covers the case. A blanket `#.*#`
-#     hides every future finding, including the ones you wanted to see.
+# 2) PERIMETRE D'ANALYSE : le gate factory analyse `.` (arbre entier) alors que
+#    le runner legacy dérive les chemins produit (`_code_paths` : PHP racine +
+#    PROJECT_SOURCE_DIRS, jamais `bin/`). Les fichiers du harnais legacy
+#    préservés sous `bin/` (R2) ne sont PAS du code produit et n'ont jamais
+#    été analysés par le legacy ; sans exclusion ils produisent 122 erreurs
+#    strict-rules (constaté empiriquement). Le seed projet-owned exclut donc
+#    `../bin/*` pour préserver le périmètre effectif legacy. Décision
+#    opérateur documentée, pas un allègement : le code produit (racine, inc/)
+#    reste analysé level 8 + strict + deprecation + phpstan-wordpress.
 #
-# A third-party dependency's types are the usual reason for an ignore, and
-# `scanFiles` is usually better than an ignore:
-#
-#     parameters:
-#         scanFiles:
-#             - vendor/acme/library/src/functions.php
-#
-# Optional — bootstrap: the canonical config deliberately names no bootstrap
-# file (only projects that carry one get the line). If your project loads
-# constants or stubs before analysis, add them here. Paths in THIS file
-# resolve relative to its own directory (.config/), exactly like the
-# canonical config's includes — so a bootstrap sitting next to this seed is
-# named bare, without the .config/ prefix:
-#
-#     parameters:
-#         bootstrapFiles:
-#             - phpstan-bootstrap.php
+# Chemins résolus relativement au répertoire du seed (`.config/`) — constaté
+# empiriquement W8.4a.
 parameters:
+    # Bootstrap projet conservé (D5) : charge inc/core/constants.php.
+    bootstrapFiles:
+        - phpstan-bootstrap.php
+    excludePaths:
+        analyseAndScan:
+            - ../.config/*
+            - ../vendor/*
+            - ../node_modules/*
+            # Harnais legacy préservé (R2) : jamais dans le périmètre legacy
+            # (_code_paths), exclus ici car le gate analyse `.`.
+            - ../bin/*
+    ignoreErrors:
+        # WooCommerce functions are provided at runtime by WooCommerce, which is
+        # not a dev dependency: the plugin integrates with it when present.
+        # (reporté depuis l'ancien seed projet, checklist D4)
+        - '#Function is_woocommerce not found#'
+        - '#Function is_cart not found#'
+        - '#Function is_account_page not found#'
+        - '#Function is_product not found#'
+        - '#Function is_product_category not found#'
+        - '#Function is_shop not found#'
+        - '#Function is_checkout not found#'
