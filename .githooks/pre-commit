@@ -12,7 +12,7 @@
 #   lint:js/lint:css (C21/C22) -> wp-scripts via ddev exec sur fichiers stagés
 #   suite/test (C26/C28) -> projet integration-only : note nommée (legacy
 #   comportement préservé : pas de suite unitaire à lancer ici)
-#   graft ensure (C5, projet-owned câblé) -> npx graft ensure
+#   graft build (C5, projet-owned câblé) -> npx graft build (CLI 0.21.1 : pas de « ensure » — W8.5 clôture, décision owner)
 # Budget cible < 10 s (legacy A1), mesuré et reporté en sortie.
 #
 # Fixture W8.4a : DDEV_TARGET/WORKDIR/FACTORY_BIN/FLEET_CONFIG ci-dessous sont
@@ -95,15 +95,15 @@ if [[ ${#PHP_FILES[@]} -gt 0 && "${HARNESS_SKIP_TESTS:-0}" != "1" ]]; then
 	printf 'pre-commit: no unit suite on this project (integration-only) — run the integration suite via bin/wp-harness gate before pushing.\n' >&2
 fi
 
-# graft ensure (C5, projet-owned câblé) sur PHP/JS stagé. Skip NAMÉ si le
-# binaire est indisponible dans le conteneur (reprise réelle W8.5 : disponibilité make/g++ à revérifier sur le conteneur du site (V3)
-# du conteneur factory → modules natifs tree-sitter de graft non compilés ;
-# limitation consignée au rapport, arbitrage owner).
+# graft build (C5, projet-owned câblé) sur PHP/JS stagé — W8.5 clôture (décision
+# owner) : la CLI graft 0.21.1 n'a pas de sous-commande « ensure » (même finding
+# qu'à peashup) ; « build » est l'équivalent (reconstruit l'index graft/ depuis le
+# code, $0 sans clé). Skip NAMÉ si binaire ou sous-commande indisponible (V3).
 if [[ ${#PHP_FILES[@]} -gt 0 || ${#JS_FILES[@]} -gt 0 ]]; then
-	if dexec npx graft --version >/dev/null 2>&1; then
-		dexec npx graft ensure || status=1
+	if dexec npx graft --version >/dev/null 2>&1 && dexec npx graft build --help >/dev/null 2>&1; then
+		dexec npx graft build || status=1
 	else
-		printf 'pre-commit: graft unavailable in this container (named skip, C5) — native modules not built here.\n' >&2
+		printf 'pre-commit: graft build unavailable in this container (named skip, C5/V3).\n' >&2
 	fi
 fi
 
